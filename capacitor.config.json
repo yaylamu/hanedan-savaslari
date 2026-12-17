@@ -1,0 +1,11 @@
+{
+  "appId": "com.hanedansavaslari.app",
+  "appName": "Hanedan Savaşları",
+  "webDir": "dist",
+  "backgroundColor": "#241306",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 700, "backgroundColor": "#241306", "showSpinner": false }
+  }
+}

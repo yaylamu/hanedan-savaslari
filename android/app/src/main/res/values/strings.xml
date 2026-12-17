@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hanedan Savaşları</string>
+    <string name="title_activity_main">Hanedan Savaşları</string>
+    <string name="package_name">com.hanedansavaslari.app</string>
+    <string name="custom_url_scheme">com.hanedansavaslari.app</string>
+</resources>
