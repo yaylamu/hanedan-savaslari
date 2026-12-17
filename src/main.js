@@ -256,6 +256,7 @@ function drawGround() {
       ctx.fillStyle = gp;
     } else ctx.fillStyle = '#6fbf5a';
     ctx.fillRect(0, y, W, step);
+    if (L && z > L.len + 4) continue;
     const l = W / 2 + (-RW - cam.x) * s, r = W / 2 + (RW - cam.x) * s;
     if (rp) {
       const k = (r - l) / 512;
