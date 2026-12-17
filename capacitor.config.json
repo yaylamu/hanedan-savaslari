@@ -1,0 +1,19 @@
+{
+  "appId": "com.obalarkoysavaslari.app",
+  "appName": "Obalar: Köy Savaşları",
+  "webDir": "dist",
+  "backgroundColor": "#3d6b22",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#3d6b22",
+      "showSpinner": false
+    }
+  }
+}

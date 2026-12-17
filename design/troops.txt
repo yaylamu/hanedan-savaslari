@@ -1,0 +1,5 @@
+t_warrior|a brave young warrior with a round wooden shield and short sword, leather armor, red cape, running pose
+t_archer|a female archer with a green hood and longbow, drawing an arrow, quiver on back
+t_brute|a huge muscular bearded giant with a big wooden club and fur armor, walking
+t_bomber|a small mischievous sapper with a round black powder bomb with lit fuse held overhead, leather goggles
+t_knight|a mounted knight on a brown horse with lance and blue tabard, charging

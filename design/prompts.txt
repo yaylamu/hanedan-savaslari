@@ -1,0 +1,13 @@
+hall|a grand fortified clan chieftain hall, stone base with carved wooden upper floor, red tiled roof with golden ornaments, banners with a wolf-head emblem
+goldmine|a gold mine building: wooden mine entrance in a rocky hill with a small cart full of glittering gold nuggets on rails, a wooden crane
+farm|a small farm building: wheat field patch with a wooden windmill and a hay bale, produces food
+goldstore|a gold storage vault: sturdy stone and iron treasury chest-shaped building overflowing with gold coins
+foodstore|a granary storage: round wooden barn silo stacked with grain sacks and bread loaves
+barracks|a military barracks: wooden training building with crossed swords sign, weapon racks and a training dummy
+camp|an army campfire camp: circular stone ring with a campfire, several small tents and spears planted around
+archer|a wooden archer watchtower: tall wooden tower with a roofed platform and a hooded archer on top
+cannon|a bronze cannon defense mounted on a round stone platform with cannonballs stacked next to it
+catapult|a wooden catapult siege defense on a stone square platform, loaded with a boulder
+wall|a short straight segment of medieval stone wall with crenellations, mossy grey stones
+builder|a small builder's hut: wooden cottage with a hammer and saw sign and planks leaning on it
+mage|a mystical tower: slim stone tower with a purple crystal glowing on top, magic runes
