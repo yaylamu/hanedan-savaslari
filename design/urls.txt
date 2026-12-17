@@ -1,0 +1,16 @@
+p_sword https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/01bcaabb4e43fe3c01ca7ea7b43efd7b_c2pa_fa7b1b4f352ec7b6f5bef7ee.png?x-kcdn-pid=112372
+p_archer https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/166b038e099f77f12c007b2ddd275459_c2pa_13db74cf8641d21a0ca62901.png?x-kcdn-pid=112372
+p_knight https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/7a8041d4863fb9134c26286425c5cb19_c2pa_8773c5f782f368dc4dd245b6.jpeg?x-kcdn-pid=112372
+p_lord https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/96d319af24fbf35601fd770fcfe08a19_c2pa_1eef3884df47fd1e8da46175.jpeg?x-kcdn-pid=112372
+e_axe https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/419a035955889c78469e85bf62ce5ab2_c2pa_6bfb8d991c7c19fbdd79c78b.jpeg?x-kcdn-pid=112372
+e_archer https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/af411c8747f74dce5a0ebfb16241468e_c2pa_9b9b0c377943402145d88e01.jpeg?x-kcdn-pid=112372
+boss https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/bfc056e5313a3ffda0d1371279e90d49_c2pa_9451888dd18b8708b53a4486.jpeg?x-kcdn-pid=112372
+fort https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/18f6381ced7ff7204f45ce29f3f0ff37_c2pa_874185be2752e4ade92fab4f.png?x-kcdn-pid=112372
+gate_b https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/4729996ed08f0f78801ca5e0b00eb507_c2pa_f4d596737fb67acc15cf5b30.png?x-kcdn-pid=112372
+gate_r https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/46c9f3d4f70bd9c2d01c47c285490d20_c2pa_ad9d2f345f75d2f36ba4ab37.jpeg?x-kcdn-pid=112372
+road https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/73116f15d31e2bbd58e824c6b4f06cbd_c2pa_8002ac20713f130e9bb6df8d.jpeg?x-kcdn-pid=112372
+grass https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/5876f84bc88ea4644bdeee7739373227_c2pa_e9931a808690bf4b9b947142.png?x-kcdn-pid=112372
+props https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/2448170f99505dc5eb0b9a30beef0122_c2pa_47384f0e1d0be504cf1d8175.png?x-kcdn-pid=112372
+appicon https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/8eae78d2215122625597386dd8dbd349_c2pa_316ad41c961d29bb9661a0f2.png?x-kcdn-pid=112372
+keyart https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/02a4987da8f3e47d433ea9973d9a7731_c2pa_ab6db00b353d22795269e1f8.png?x-kcdn-pid=112372
+icons https://s15-kling.klingai.com/klingai-stream-sgp/kling/agent/d9cbf5d8fec04147df72b26a151a3b95_c2pa_f9277b1ee2821a8378b0b989.jpeg?x-kcdn-pid=112372

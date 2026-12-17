@@ -1,0 +1,19 @@
+{
+  "appId": "com.akinordukosusu.app",
+  "appName": "Akın: Ordu Koşusu",
+  "webDir": "dist",
+  "backgroundColor": "#1d3b6b",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#1d3b6b",
+      "showSpinner": false
+    }
+  }
+}
