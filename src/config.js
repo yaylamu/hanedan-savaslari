@@ -1,8 +1,8 @@
 // Mağaza ve reklam ayarları
 export const CONFIG = {
-  USE_TEST_ADS: true,
+  USE_TEST_ADS: false,
   ADS: {
-    android: { rewarded: 'ca-app-pub-3940256099942544/5224354917', interstitial: 'ca-app-pub-3940256099942544/1033173712' },
+    android: { rewarded: 'ca-app-pub-8647614182701788/7762481383', interstitial: 'ca-app-pub-8647614182701788/4945434710' },
     ios: { rewarded: 'ca-app-pub-3940256099942544/1712485313', interstitial: 'ca-app-pub-3940256099942544/4411468910' },
     test: {
       android: { rewarded: 'ca-app-pub-3940256099942544/5224354917', interstitial: 'ca-app-pub-3940256099942544/1033173712' },
