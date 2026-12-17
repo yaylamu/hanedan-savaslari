@@ -972,7 +972,7 @@ async function boot() {
     else exitApp();
   });
   onPause(() => saveNow());
-  window.__ob = { S, get BT() { return BT; }, get view() { return view; }, cam, centerOn, openAttack, startCamp, startRaid, endBattle, goHome, openTrain, openBuildShop, select, tick, renderHUD, deploy: (k, x, y) => { troopSel = k; return tryDeploy({ x, y }); }, toScreen, questTap, startPlace, get place() { return place; } };
+  window.__ob = { S, genBase, buildUI, setLang, beginBattle, renderBattleUI, get BT() { return BT; }, get view() { return view; }, cam, centerOn, openAttack, startCamp, startRaid, endBattle, goHome, openTrain, openBuildShop, select, tick, renderHUD, deploy: (k, x, y) => { troopSel = k; return tryDeploy({ x, y }); }, toScreen, questTap, startPlace, get place() { return place; } };
   requestAnimationFrame(loop);
 }
 boot();

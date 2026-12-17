@@ -128,10 +128,17 @@ export function genBase(seed, hall, opts = {}) {
   for (const k of ['goldmine', 'farm', 'barracks', 'camp', 'builder']) { const n = Math.max(1, Math.round(countFor(k, hall) * (0.6 + R() * 0.4))); for (let i = 0; i < n; i++) outer.push(k); }
   for (const k of outer) {
     const s = B[k].s;
-    for (let tries = 0; tries < 80; tries++) {
-      const rad = 9 + hall * 0.5 + R() * 4; ang += 0.7 + R();
+    const lv = Math.max(1, Math.min(maxLvFor(k, hall), hall - 1 + (R() < 0.3 ? 1 : 0)));
+    let done = false;
+    for (let tries = 0; tries < 120 && !done; tries++) {
+      const rad = 8 + hall * 0.4 + R() * 5; ang += 0.7 + R();
       const x = Math.round(c + 2 + Math.cos(ang) * rad - s / 2), y = Math.round(c + 2 + Math.sin(ang) * rad - s / 2);
-      if (fits(x, y, s)) { put(k, x, y, Math.max(1, Math.min(maxLvFor(k, hall), hall - 1 + (R() < 0.3 ? 1 : 0)))); break; }
+      if (fits(x, y, s)) { put(k, x, y, lv); done = true; }
+    }
+    if (!done) {
+      const spots = [];
+      for (let y = 3; y + s <= N - 3; y++) for (let x = 3; x + s <= N - 3; x++) if (fits(x, y, s)) spots.push([x, y]);
+      if (spots.length) { const [x, y] = spots[Math.floor(R() * spots.length)]; put(k, x, y, lv); }
     }
   }
   return list;
