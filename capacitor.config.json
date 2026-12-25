@@ -1,0 +1,19 @@
+{
+  "appId": "com.kahvehaneustasi.app",
+  "appName": "Kahvehane Ustası",
+  "webDir": "dist",
+  "backgroundColor": "#6d3b1f",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#6d3b1f",
+      "showSpinner": false
+    }
+  }
+}

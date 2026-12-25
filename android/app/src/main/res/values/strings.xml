@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kahvehane Ustası</string>
+    <string name="title_activity_main">Kahvehane Ustası</string>
+    <string name="package_name">com.kahvehaneustasi.app</string>
+    <string name="custom_url_scheme">com.kahvehaneustasi.app</string>
+</resources>
