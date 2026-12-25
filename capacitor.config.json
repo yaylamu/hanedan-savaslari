@@ -1,0 +1,19 @@
+{
+  "appId": "com.pazartezgahi.app",
+  "appName": "Pazar Tezgâhı",
+  "webDir": "dist",
+  "backgroundColor": "#ef6c00",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#ef6c00",
+      "showSpinner": false
+    }
+  }
+}
