@@ -1,0 +1,19 @@
+{
+  "appId": "com.renksirala.app",
+  "appName": "Renk Sırala",
+  "webDir": "dist",
+  "backgroundColor": "#4a2a7a",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#4a2a7a",
+      "showSpinner": false
+    }
+  }
+}

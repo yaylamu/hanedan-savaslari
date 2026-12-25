@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Renk Sırala</string>
+    <string name="title_activity_main">Renk Sırala</string>
+    <string name="package_name">com.renksirala.app</string>
+    <string name="custom_url_scheme">com.renksirala.app</string>
+</resources>
