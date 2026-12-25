@@ -1,0 +1,19 @@
+{
+  "appId": "com.uclucarsi.app",
+  "appName": "Üçlü Çarşı",
+  "webDir": "dist",
+  "backgroundColor": "#7a2a1a",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#7a2a1a",
+      "showSpinner": false
+    }
+  }
+}
