@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sur Muhafızları</string>
+    <string name="title_activity_main">Sur Muhafızları</string>
+    <string name="package_name">com.surmuhafizlari.app</string>
+    <string name="custom_url_scheme">com.surmuhafizlari.app</string>
+</resources>
