@@ -1,0 +1,19 @@
+{
+  "appId": "com.kargoyerlestir.app",
+  "appName": "Kargo Yerle\u015ftir",
+  "webDir": "dist",
+  "backgroundColor": "#2f8fd6",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#2f8fd6",
+      "showSpinner": false
+    }
+  }
+}

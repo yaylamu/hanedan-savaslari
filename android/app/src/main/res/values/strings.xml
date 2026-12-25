@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kargo Yerleştir</string>
+    <string name="title_activity_main">Kargo Yerleştir</string>
+    <string name="package_name">com.kargoyerlestir.app</string>
+    <string name="custom_url_scheme">com.kargoyerlestir.app</string>
+</resources>
