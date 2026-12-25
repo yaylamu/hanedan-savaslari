@@ -1,0 +1,19 @@
+{
+  "appId": "com.dolmusdoldur.app",
+  "appName": "Dolmu\u015f Doldur",
+  "webDir": "dist",
+  "backgroundColor": "#f2c14e",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#f2c14e",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dolmuş Doldur</string>
+    <string name="title_activity_main">Dolmuş Doldur</string>
+    <string name="package_name">com.dolmusdoldur.app</string>
+    <string name="custom_url_scheme">com.dolmusdoldur.app</string>
+</resources>
