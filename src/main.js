@@ -352,7 +352,7 @@ function winPanel() {
   bd.querySelector('#wHome').onclick = () => { closePanel(); goHome(); };
   updHud();
 }
-function goHome() { persist(); scene = 'home'; G = null; rotMode = bombMode = false; document.body.classList.remove('rot', 'bomb'); showHud(); }
+function goHome() { persist(); document.getElementById('tip').classList.remove('show'); scene = 'home'; G = null; rotMode = bombMode = false; document.body.classList.remove('rot', 'bomb'); showHud(); }
 
 function openShop() {
   const wrap = el('div', 'shop');
@@ -455,6 +455,6 @@ async function boot() {
   onBack(() => { if ($('#panel')) closePanel(); else if (scene === 'play') goHome(); });
   onPause(() => { persist(); save(); });
   requestAnimationFrame(frame);
-  window.__kg = { get G() { return G; }, get S() { return S; }, newGame, doPlace, fits, anyFit, L: () => L, overPanel, winPanel };
+  window.__kg = { get G() { return G; }, get S() { return S; }, newGame, doPlace, fits, anyFit, L: () => L, overPanel, winPanel, shapes: SHAPES, upd: updHud };
 }
 boot();
