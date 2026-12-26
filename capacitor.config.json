@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.maashesapla",
+  "appName": "Maaş Hesaplama",
+  "webDir": "dist",
+  "backgroundColor": "#2563eb",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#2563eb", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#2563eb" }
+  }
+}
