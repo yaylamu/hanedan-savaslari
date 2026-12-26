@@ -1,0 +1,19 @@
+{
+  "appId": "com.sudokubahcesi.app",
+  "appName": "Sudoku Bahçesi",
+  "webDir": "dist",
+  "backgroundColor": "#2e7d5b",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#2e7d5b",
+      "showSpinner": false
+    }
+  }
+}
