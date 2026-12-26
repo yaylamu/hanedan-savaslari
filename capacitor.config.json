@@ -1,0 +1,19 @@
+{
+  "appId": "com.kilimbagla.app",
+  "appName": "Kilim Bağla",
+  "webDir": "dist",
+  "backgroundColor": "#6d1b2b",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#6d1b2b",
+      "showSpinner": false
+    }
+  }
+}

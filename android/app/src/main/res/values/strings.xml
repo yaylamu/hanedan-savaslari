@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kilim Bağla</string>
+    <string name="title_activity_main">Kilim Bağla</string>
+    <string name="package_name">com.kilimbagla.app</string>
+    <string name="custom_url_scheme">com.kilimbagla.app</string>
+</resources>
