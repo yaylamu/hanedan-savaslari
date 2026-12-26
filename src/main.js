@@ -307,7 +307,7 @@ function askPed(pd) {
   const r = npc.askMoney(pd);
   if (r.kind === 'give') { addMoney(r.amt); say(null, tx(['"Al kardeşim, yolun açık olsun."', '"Bozuk param buydu, al."', '"Hayırlı işler aslanım."'][(Math.random() * 3) | 0], ['"Here you go, brother."', '"That\'s all my change."', '"Good luck, champ."'][(Math.random() * 3) | 0]), 2200); }
   else if (r.kind === 'refuse') say(null, tx(['"Yok kardeşim, kusura bakma."', '"Benim de yok ki!"', '"Çalış kazan!"'][(Math.random() * 3) | 0], ['"Sorry, nothing."', '"I\'m broke too!"', '"Get a job!"'][(Math.random() * 3) | 0]), 2200);
-  else if (r.kind === 'angry') say(null, tx('"Sen kime para soruyorsun lan!"', '"Who are you asking for money?!"'), 2200);
+  else if (r.kind === 'angry') say(null, tx('"Sen kime para soruyorsun be!"', '"Who are you asking for money?!"'), 2200);
   else if (r.kind === 'police') say(null, tx('"Zabıtaaa! Dilenci var!"', '"Officer! This guy is begging!"'), 2200);
   else say(null, tx('"Az önce verdim ya!"', '"I just gave you some!"'), 2000);
 }
