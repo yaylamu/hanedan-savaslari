@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.kredihesapla",
+  "appName": "Kredi Hesaplama",
+  "webDir": "dist",
+  "backgroundColor": "#0e9f6e",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#0e9f6e", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#0e9f6e" }
+  }
+}
