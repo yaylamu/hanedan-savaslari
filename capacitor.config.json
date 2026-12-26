@@ -1,0 +1,19 @@
+{
+  "appId": "com.meyvebirlestir.app",
+  "appName": "Meyve Birleştir",
+  "webDir": "dist",
+  "backgroundColor": "#1f8a70",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#1f8a70",
+      "showSpinner": false
+    }
+  }
+}

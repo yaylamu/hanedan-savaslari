@@ -1,0 +1,76 @@
+name: Renk Sirala Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [meyve]
+    paths-ignore: ['docs/**', '*.md']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Bağımlılıklar
+        run: npm ci
+
+      - name: Web derlemesi + Capacitor
+        run: |
+          npm run build
+          npx cap sync android
+          node scripts/patch-native.mjs
+
+      - name: İmza anahtarı
+        env:
+          KEYSTORE_B64: ''
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > $RUNNER_TEMP/upload.jks
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> $GITHUB_ENV
+          else
+            echo "İmza anahtarı yok; imzasız derleniyor (sonra elle imzalanır)"
+          fi
+
+      - name: AAB ve APK derle
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ''
+          ANDROID_KEY_ALIAS: upload
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleRelease --no-daemon || (sleep 30 && ./gradlew bundleRelease assembleRelease --no-daemon)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meyve-android-${{ github.run_number }}
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/release/*.apk
+
+      - name: Derlemeyi builds dalına koy
+        run: |
+          mkdir -p $RUNNER_TEMP/out && cd $RUNNER_TEMP/out
+          cp $GITHUB_WORKSPACE/android/app/build/outputs/bundle/release/*.aab meyve.aab
+          cp $GITHUB_WORKSPACE/android/app/build/outputs/apk/release/*.apk meyve.apk
+          echo "${{ github.run_number }}" > surum.txt
+          git init -q -b builds-meyve
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A && git commit -qm "Derleme ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" builds-meyve
