@@ -436,12 +436,12 @@ function shopTalk(s) {
   if (!job) opts.push({ t: done ? tx('Bugünlük iş yok', 'No more work today') : tx('İş var mı usta?', 'Got any work?'), dis: !!done, fn: () => offerDelivery(s) });
   else if (job.kind === 'deliver' && job.stage === 'drop' && job.target.shop === s) return;
   if (t === 'bakkal' || t === 'market' || t === 'firin') opts.push({ t: tx('Yiyecek al', 'Buy food'), fn: () => foodMenu(s) });
-  if (t === 'kahve') opts.push({ t: tx('Okey oyna (₺50)', 'Play okey (₺50)'), fn: () => okey() });
+  if (t === 'kahve') opts.push({ t: tx('Çay iç, gazete oku (₺10)', 'Tea and a newspaper (₺10)'), fn: () => { if (spend(10)) { S.needs.energy = Math.min(100, S.needs.energy + 20); S.needs.thirst = Math.min(100, S.needs.thirst + 10); sfx2('drink'); toast(tx('Mahallenin dedikodusunu öğrendin.', 'You caught up on the neighborhood gossip.')); } } });
   if (t === 'berber') opts.push({ t: tx('Tıraş ol (₺80)', 'Get a shave (₺80)'), fn: () => { if (spend(80)) { S.needs.energy = Math.min(100, S.needs.energy + 10); toast(tx('Jilet gibi oldun!', 'Looking sharp!')); } } });
   if (t === 'eczane') opts.push({ t: tx('Ağrı kesici al (₺60)', 'Buy painkillers (₺60)'), fn: () => { if (spend(60)) { G.p.hp = Math.min(100, G.p.hp + 40); toast(tx('Daha iyisin.', 'Feeling better.')); } } });
   if (t === 'cay') opts.push({ t: tx('Çay (₺10)', 'Tea (₺10)'), fn: () => { if (spend(10)) { S.needs.energy = Math.min(100, S.needs.energy + 15); S.needs.thirst = Math.min(100, S.needs.thirst + 15); sfx2('drink'); } } });
   opts.push({ t: tx('Kolay gelsin', 'See you') });
-  const greet = { bakkal: tx('Hoş geldin evladım. Ne lazım?', 'Welcome, son. What do you need?'), market: tx('Buyur kardeşim.', 'Yes, brother?'), berber: tx('Gel otur, bir tıraş yapalım.', 'Take a seat, let\'s get you a shave.'), cay: tx('Tavşan kanı çay hazır!', 'Fresh tea\'s ready!'), kahve: tx('Okey masası boş, gel bir el atalım.', 'The okey table is free, join us.'), firin: tx('Simitler fırından yeni çıktı!', 'Simit just out of the oven!'), eczane: tx('Geçmiş olsun, nasıl yardımcı olayım?', 'How can I help?'), kasap: tx('Etin iyisi bizde!', 'Best meat in town!') }[t];
+  const greet = { bakkal: tx('Hoş geldin evladım. Ne lazım?', 'Welcome, son. What do you need?'), market: tx('Buyur kardeşim.', 'Yes, brother?'), berber: tx('Gel otur, bir tıraş yapalım.', 'Take a seat, let\'s get you a shave.'), cay: tx('Tavşan kanı çay hazır!', 'Fresh tea\'s ready!'), kahve: tx('Gel otur, bir çay söyleyelim.', 'Have a seat, let\'s order you a tea.'), firin: tx('Simitler fırından yeni çıktı!', 'Simit just out of the oven!'), eczane: tx('Geçmiş olsun, nasıl yardımcı olayım?', 'How can I help?'), kasap: tx('Etin iyisi bizde!', 'Best meat in town!') }[t];
   dialog(t, greet, opts);
 }
 function offerDelivery(s) {
@@ -656,12 +656,6 @@ function coopMenu() {
   dialog('kid', incomeMsg + tx(`Güvercinlik senin abi! Taklacı sayısı: ${S.pigeons}/10. ${fed ? 'Bugün yem verildi.' : 'Bugün yem verilmedi!'} Beslersen her gün yavru satarsın.`, `The coop is yours! Tumblers: ${S.pigeons}/10. ${fed ? 'Fed today.' : 'Not fed today!'} Feed them and you can sell chicks every day.`),
     [{ t: tx(`Güvercin al (${money(PIGEON_PRICE)})`, `Buy pigeon (${money(PIGEON_PRICE)})`), dis: S.pigeons >= 10 || S.money < PIGEON_PRICE, fn: () => { if (spend(PIGEON_PRICE)) { S.pigeons++; if (S.fedDay < d - 1) S.fedDay = d - 1; sfx2('pigeon'); save(); } } },
      { t: tx(`Yem ver (${money(FEED_PRICE)})`, `Feed (${money(FEED_PRICE)})`), dis: fed || S.pigeons === 0, fn: () => { if (spend(FEED_PRICE)) { S.fedDay = d; sfx2('pigeon'); save(); } } }, { t: tx('Kapat', 'Close') }]);
-}
-function okey() {
-  if (!spend(50)) return;
-  const r = Math.random();
-  if (r < 0.4) { addMoney(140); dialog('kahve', tx('Okey bitti, eli sen aldın! ₺140 kazandın.', 'You won the hand! You earned ₺140.')); }
-  else dialog('kahve', tx('Bu el Ömer Abi\'nin. Bir dahakine!', 'Ömer takes this hand. Next time!'));
 }
 
 /* ---------------- Menü ---------------- */
