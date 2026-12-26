@@ -1,0 +1,19 @@
+{
+  "appId": "com.mahallemotorcusu.app",
+  "appName": "Mahalle Motorcusu",
+  "webDir": "dist",
+  "backgroundColor": "#1a1d29",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 700,
+      "backgroundColor": "#1a1d29",
+      "showSpinner": false
+    }
+  }
+}

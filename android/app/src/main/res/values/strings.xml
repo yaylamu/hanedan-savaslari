@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mahalle Motorcusu</string>
+    <string name="title_activity_main">Mahalle Motorcusu</string>
+    <string name="package_name">com.mahallemotorcusu.app</string>
+    <string name="custom_url_scheme">com.mahallemotorcusu.app</string>
+</resources>
