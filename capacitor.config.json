@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.tapuharci",
+  "appName": "Tapu Harcı Hesaplama",
+  "webDir": "dist",
+  "backgroundColor": "#475569",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#475569", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#475569" }
+  }
+}
