@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.yakithesapla",
+  "appName": "Yakıt Hesaplama",
+  "webDir": "dist",
+  "backgroundColor": "#dc2626",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#dc2626", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#dc2626" }
+  }
+}

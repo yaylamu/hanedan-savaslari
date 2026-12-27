@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Yakıt Hesaplama</string>
+    <string name="title_activity_main">Yakıt Hesaplama</string>
+    <string name="package_name">com.myayla.yakithesapla</string>
+    <string name="custom_url_scheme">com.myayla.yakithesapla</string>
+</resources>
