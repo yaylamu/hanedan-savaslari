@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Odak Zamanlayıcı</string>
+    <string name="title_activity_main">Odak Zamanlayıcı</string>
+    <string name="package_name">com.myayla.odakzamanlayici</string>
+    <string name="custom_url_scheme">com.myayla.odakzamanlayici</string>
+</resources>
