@@ -120,3 +120,7 @@ table.tbl tr.tot td { font-weight: 800; border-top: 2px solid var(--line); }
 .cmph > .nameIn { flex: 2 1 0 !important; min-width: 0; border-bottom: 1.5px solid var(--line, #e5e7eb); border-radius: 0; }
 .cmph > .ib { flex: 0 0 auto; }
 .cmph .fi input { min-width: 0; width: 100%; }
+.cmph { display:flex; align-items:center; gap:8px; }
+.cmph > button:not(.ib) { flex: 0 0 auto; width: auto; min-width: 52px; padding-left: 18px; padding-right: 18px; margin: 0; }
+.cmph > .nameIn { padding: 10px 4px; font-size: 16px; background: transparent; color: inherit; }
+.chk .tx small { display:block; margin-top:2px; }
