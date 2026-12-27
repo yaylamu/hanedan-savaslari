@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.kuracek",
+  "appName": "Kura Çekme",
+  "webDir": "dist",
+  "backgroundColor": "#d97706",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#d97706", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#d97706" }
+  }
+}
