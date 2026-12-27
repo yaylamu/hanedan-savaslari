@@ -392,8 +392,19 @@ export class World {
     this.teaGarden = { x: cx + 14, z: cz - 8 };
     // taksi durağı kulübesi
     const kiosk = new THREE.Group();
-    const kb = new THREE.Mesh(new THREE.BoxGeometry(3, 2.6, 2.2), new THREE.MeshLambertMaterial({ color: 0xf1c40f })); kb.position.y = 1.5; kiosk.add(kb);
-    const kr = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.2, 2.6), new THREE.MeshLambertMaterial({ color: 0x333333 })); kr.position.y = 2.9; kiosk.add(kr);
+    {
+      const wall = new THREE.MeshStandardMaterial({ color: 0xece6d8, roughness: 0.7 }), trim = new THREE.MeshStandardMaterial({ color: 0xf1c40f, roughness: 0.5, metalness: 0.1 });
+      const glass = new THREE.MeshStandardMaterial({ color: 0x9fb8c4, roughness: 0.08, metalness: 0.6, transparent: true, opacity: 0.55 });
+      const dark = new THREE.MeshStandardMaterial({ color: 0x2b2b2b, roughness: 0.6 });
+      const base = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.9, 2.3), wall); base.position.y = 0.45; kiosk.add(base);
+      const band = new THREE.Mesh(new THREE.BoxGeometry(3.14, 0.14, 2.34), trim); band.position.y = 0.95; kiosk.add(band);
+      for (const [w, d, x, z] of [[2.9, 0.04, 0, 1.13], [2.9, 0.04, 0, -1.13], [0.04, 2.1, 1.53, 0], [0.04, 2.1, -1.53, 0]]) { const gp = new THREE.Mesh(new THREE.BoxGeometry(w, 1.5, d), glass); gp.position.set(x, 1.77, z); kiosk.add(gp); }
+      for (const x of [-1.53, 1.53]) for (const z of [-1.13, 1.13]) { const po = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.6, 0.1), dark); po.position.set(x, 1.77, z); kiosk.add(po); }
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 0.5), dark); desk.position.set(0.5, 1.15, -0.7); kiosk.add(desk);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.18, 2.7), trim); top.position.y = 2.65; kiosk.add(top);
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.08, 2.9), dark); roof.position.y = 2.78; kiosk.add(roof);
+      kiosk.traverse(o => { if (o.isMesh) o.castShadow = this.q.shadows; });
+    }
     const sign = this.textSprite(this.q.lang === 'en' ? 'TAXI' : 'TAKSİ', '#111', '#f1c40f'); sign.position.set(0, 3.5, 0); sign.scale.set(2.6, 0.8, 1); kiosk.add(sign);
     kiosk.position.set(cx - 15, 0.18, cz - 16); this.root.add(kiosk);
     this.addBox(cx - 16.5, cx - 13.5, cz - 17.1, cz - 14.9, 3);
