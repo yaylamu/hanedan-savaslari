@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.ilachatirlatici",
+  "appName": "İlaç Hatırlatıcı",
+  "webDir": "dist",
+  "backgroundColor": "#14b8a6",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#14b8a6", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#14b8a6" }
+  }
+}
