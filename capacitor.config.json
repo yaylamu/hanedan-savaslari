@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.fazlamesai",
+  "appName": "Fazla Mesai Hesaplama",
+  "webDir": "dist",
+  "backgroundColor": "#b45309",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#b45309", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#b45309" }
+  }
+}
