@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.indirimhesapla",
+  "appName": "İndirim Hesaplama",
+  "webDir": "dist",
+  "backgroundColor": "#e11d48",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#e11d48", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#e11d48" }
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">İndirim Hesaplama</string>
+    <string name="title_activity_main">İndirim Hesaplama</string>
+    <string name="package_name">com.myayla.indirimhesapla</string>
+    <string name="custom_url_scheme">com.myayla.indirimhesapla</string>
+</resources>
