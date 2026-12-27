@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.notortalamasi",
+  "appName": "Not Ortalaması",
+  "webDir": "dist",
+  "backgroundColor": "#4f46e5",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#4f46e5", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#4f46e5" }
+  }
+}
