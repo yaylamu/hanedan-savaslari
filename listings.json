@@ -348,5 +348,19 @@
    "short": "Lap stopwatch, countdown with notifications and handy presets.",
    "full": "Stopwatch with laps and best/worst lap markers, countdown timer with sound, vibration and notification, plus presets for eggs, tea, pasta, plank and naps."
   }
+ },
+ "tavla": {
+  "tr": {
+   "title": "Tavla Kahvesi: Klasik Tavla",
+   "short": "Bilgisayara karşı ya da arkadaşınla internetsiz, reklamsız klasik tavla.",
+   "full": "Kahvehane masasındaki o tanıdık tavla keyfi telefonunda.\n\nTavla Kahvesi, gerçek ahşap görünümlü tahtası ve sade arayüzüyle klasik tavlayı internet gerektirmeden oynamanı sağlar.\n\n• Bilgisayara karşı üç seviye: Kolay, Orta ve Zor\n• Aynı telefonda iki kişilik oyun\n• 1, 3, 5 veya 7 sayılık maçlar; mars 2 sayı\n• Dokun ve oyna: oynanabilir pullar ve gidebileceği yerler işaretlenir\n• Hamleyi geri alma\n• Zarı otomatik atma seçeneği\n• Kırılan pul, kapı ve toplama kuralları eksiksiz\n• Yarıda kalan oyun otomatik kaydedilir\n• Kazanma oranı, mars ve maç istatistikleri\n• Türkçe ve İngilizce\n\nHesap açmanız gerekmez, kişisel bilgi toplanmaz, internet bağlantısı gerekmez.\n\nUygulama simgesi ve tanıtım görselleri yapay zekâ ile üretilmiştir."
+  },
+  "en": {
+   "title": "Tavla Kahvesi: Backgammon",
+   "short": "Classic backgammon vs the computer or a friend. Offline, no account needed.",
+   "full": "The familiar feel of backgammon at a tea house table, on your phone.\n\nTavla Kahvesi brings classic backgammon with a real-wood look and a clean interface, fully offline.\n\n• Play the computer on Easy, Medium or Hard\n• Two players on one phone\n• Matches to 1, 3, 5 or 7 points; gammon counts double\n• Tap to play: movable checkers and targets are highlighted\n• Undo your move\n• Optional auto-roll\n• Full rules: hitting, the bar, blocked points and bearing off\n• Unfinished games are saved automatically\n• Win rate, gammon and match statistics\n• Turkish and English\n\nNo account, no personal data collected, no internet required.\n\nThe app icon and promotional images were created with AI."
+  },
+  "pkg": "com.myayla.tavlakahvesi",
+  "cat": "Masa Oyunları (Oyun)"
  }
 }
