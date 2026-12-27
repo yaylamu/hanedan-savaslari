@@ -1,93 +1,184 @@
 {
-  "indirim": {
-    "pkg": "com.myayla.indirimhesapla", "cat": "Alışveriş",
-    "tr": { "title": "İndirim Hesaplama: Yüzde İndirim", "short": "İndirimli fiyatı, kazancınızı ve ard arda indirimleri anında hesaplayın.",
-      "full": "Mağazada etiket gördünüz, %30 indirim yazıyor, üstüne kasada %20 daha... Gerçekte ne ödeyeceksiniz?\n\nİndirim Hesaplama ile saniyeler içinde öğrenin:\n\n• İndirimli fiyat: Etiket fiyatını ve indirim oranını (ya da tutarını) girin, ödeyeceğiniz tutarı ve kazancınızı görün.\n• Ard arda indirim: %30 + %20 aslında %50 değil, %44'tür. Uygulama toplam indirimi doğru hesaplar.\n• Ters hesap: Eski ve yeni fiyattan indirim oranını, indirimli fiyattan da ürünün asıl fiyatını bulun.\n• Alışveriş sepeti: Aldığınız ürünleri ekleyin, sepetin indirimli toplamını ve toplam kazancınızı görün.\n• Sonuçları tek dokunuşla paylaşın.\n• Koyu tema, Türkçe ve İngilizce dil desteği.\n\nHesap açmanız gerekmez, verileriniz yalnızca telefonunuzda kalır." },
-    "en": { "title": "Discount Calculator: % Off", "short": "Work out sale prices, savings and stacked discounts in seconds.",
-      "full": "See the real price of any deal: enter the original price and the discount to get the sale price and your savings. Stacked discounts (30% + 20% = 44%, not 50%), reverse calculation of the discount rate or the original price, and a shopping cart that totals your discounted items. No account, data stays on your device." }
+ "indirim": {
+  "pkg": "com.myayla.indirimhesapla",
+  "cat": "Alışveriş",
+  "tr": {
+   "title": "İndirim Hesaplama: Yüzde Hesap",
+   "short": "İndirimli fiyatı, kazancınızı ve ard arda indirimleri anında hesaplayın.",
+   "full": "Mağazada etiket gördünüz, %30 indirim yazıyor, üstüne kasada %20 daha... Gerçekte ne ödeyeceksiniz?\n\nİndirim Hesaplama ile saniyeler içinde öğrenin:\n\n• İndirimli fiyat: Etiket fiyatını ve indirim oranını (ya da tutarını) girin, ödeyeceğiniz tutarı ve kazancınızı görün.\n• Ard arda indirim: %30 + %20 aslında %50 değil, %44'tür. Uygulama toplam indirimi doğru hesaplar.\n• Ters hesap: Eski ve yeni fiyattan indirim oranını, indirimli fiyattan da ürünün asıl fiyatını bulun.\n• Alışveriş sepeti: Aldığınız ürünleri ekleyin, sepetin indirimli toplamını ve toplam kazancınızı görün.\n• Sonuçları tek dokunuşla paylaşın.\n• Koyu tema, Türkçe ve İngilizce dil desteği.\n\nHesap açmanız gerekmez, verileriniz yalnızca telefonunuzda kalır."
   },
-  "vki": {
-    "pkg": "com.myayla.vkihesapla", "cat": "Sağlık ve Fitness",
-    "tr": { "title": "Vücut Kitle İndeksi: VKİ Hesapla", "short": "VKİ'nizi, sağlıklı kilo aralığınızı ve ideal kilonuzu öğrenin, kilonuzu takip edin.",
-      "full": "Boyunuzu ve kilonuzu girin; vücut kitle indeksinizi (VKİ / BMI) renkli bir göstergeyle anında görün.\n\n• Dünya Sağlık Örgütü sınıflandırması: zayıf, normal, fazla kilolu, obezite dereceleri\n• Sağlıklı kilo aralığınız ve normale ulaşmak için kaç kilo vermeniz ya da almanız gerektiği\n• Bel çevresi ile bel/boy oranı\n• İdeal kilo: Devine, Robinson, Miller formülleri ve VKİ 22 hedefi\n• Kilo takibi: Ölçümlerinizi kaydedin, değişimi grafikte izleyin\n• Koyu tema, Türkçe ve İngilizce\n\nVerileriniz yalnızca telefonunuzda saklanır. Bu uygulama tıbbi tavsiye vermez; sağlık kararları için doktorunuza danışın." },
-    "en": { "title": "BMI Calculator: Ideal Weight", "short": "Check your BMI, healthy weight range and ideal weight, and log your progress.",
-      "full": "Enter your height and weight to see your body mass index on a colour gauge with the WHO categories, your healthy weight range, waist-to-height ratio, ideal weight by four formulas and a simple weight log with a chart. Data stays on your device. Not medical advice." }
-  },
-  "kalori": {
-    "pkg": "com.myayla.kalorihesapla", "cat": "Sağlık ve Fitness",
-    "tr": { "title": "Kalori Hesaplama: Günlük İhtiyaç", "short": "Günlük kalori ihtiyacınızı, makrolarınızı ve su ihtiyacınızı hesaplayın.",
-      "full": "Kilo vermek, korumak ya da almak için günde kaç kalori almanız gerektiğini öğrenin.\n\n• Bazal metabolizma hızı (Mifflin-St Jeor formülü)\n• Hareket düzeyinize göre günlük enerji harcaması\n• Hedefinize göre günlük kalori: kilo ver, yavaş ver, koru, al\n• Protein, yağ ve karbonhidrat dağılımı (gram olarak)\n• Su takibi: Günlük su ihtiyacınız ve gün içinde içtiğiniz miktar\n• Egzersiz: Yürüyüş, koşu, bisiklet, yüzme gibi aktivitelerde yakılan kalori\n• Güvenli alt sınır uyarısı\n\nVerileriniz yalnızca telefonunuzda kalır. Değerler tahminidir ve tıbbi tavsiye değildir." },
-    "en": { "title": "Calorie Calculator & Macros", "short": "Find your daily calorie needs, macros and water intake.",
-      "full": "Calculate your BMR and daily energy expenditure, get a calorie target for losing, keeping or gaining weight, see protein/fat/carb grams, track your water and estimate calories burned in common exercises. Data stays on your device. Estimates only, not medical advice." }
-  },
-  "ortalama": {
-    "pkg": "com.myayla.notortalamasi", "cat": "Eğitim",
-    "tr": { "title": "Not Ortalaması: GANO Hesapla", "short": "Üniversite GANO'nuzu, lise ortalamanızı ve finalden kaç almanız gerektiğini hesaplayın.",
-      "full": "Öğrenciler için hızlı ve kolay not ortalaması hesaplayıcı.\n\n• Üniversite: Derslerinizi kredi ve harf notuyla (AA–FF) girin, dönem ortalamanızı görün. Önceki GANO ve kredinizi ekleyerek genel ortalamanızı hesaplayın.\n• Lise: Ders saatleri ve dönem puanlarıyla ağırlıklı ortalama; takdir ve teşekkür belgesi durumu.\n• Vize / Final: Vize notunuza göre geçmek için finalden kaç almanız gerektiğini, AA/BA/BB/CC için gereken final notunu öğrenin. Vize etkisi, geçme notu ve final alt sınırını okulunuza göre ayarlayın.\n• Sonuçları paylaşın.\n\nNot sistemleri okuldan okula değişebilir; kendi yönetmeliğinizi kontrol edin." },
-    "en": { "title": "GPA Calculator: Grades", "short": "Calculate your semester GPA, CGPA, high-school average and the final grade you need.",
-      "full": "Enter courses with credits and letter grades to get your semester GPA and cumulative GPA, compute a weighted high-school average, and find out what you need on the final to pass or reach each letter grade. Adjustable weights and pass marks." }
-  },
-  "hesapbol": {
-    "pkg": "com.myayla.hesapbolus", "cat": "Finans",
-    "tr": { "title": "Hesap Bölüşme: Adisyon Böl", "short": "Restoran hesabını bölün, bahşiş ekleyin, grup masraflarında kim kime borçlu görün.",
-      "full": "Arkadaşlarla yemekte, tatilde ya da ev arkadaşlarınızla ortak giderlerde hesap karışmasın.\n\n• Eşit bölüşme: Hesap tutarı, kişi sayısı ve bahşiş; kişi başı tutar, istersen yukarı yuvarlama\n• Kişi bazlı: Herkes kendi siparişini öder, ortak kalemler eşit bölünür\n• Grup masrafı: Tatil, ev ya da gezi masraflarını kimin ödediğiyle kaydedin; uygulama en az transferle kimin kime ne kadar ödeyeceğini hesaplar\n• Sonuçları WhatsApp ve diğer uygulamalarla paylaşın\n\nHesap açma yok, internet gerekmez, veriler telefonunuzda kalır." },
-    "en": { "title": "Bill Splitter & Tip Calculator", "short": "Split the bill, add a tip and settle group expenses: who owes whom.",
-      "full": "Split restaurant bills equally or by person, add a tip and round up, and track shared group expenses for trips or flatmates with the fewest transfers to settle up. Share results in one tap. No account, works offline." }
-  },
-  "yakit": {
-    "pkg": "com.myayla.yakithesapla", "cat": "Otomobil ve Araçlar",
-    "tr": { "title": "Yakıt Hesaplama: Yol Masrafı", "short": "Yol masrafını, aracınızın gerçek yakıt tüketimini ve aylık yakıt giderini hesaplayın.",
-      "full": "Yola çıkmadan masrafı bilin, aracınızın gerçekte ne kadar yaktığını öğrenin.\n\n• Yol masrafı: Mesafe, tüketim ve litre fiyatından toplam yakıt tutarı; gidiş-dönüş, otoyol/köprü ücreti ve kişi başı paylaşım\n• Ortalama tüketim: Gidilen yol ve alınan yakıttan 100 km'de kaç litre yaktığınız\n• Yakıt kayıtları: Her fullemede kilometre ve litreyi kaydedin; gerçek ortalamayı, km başı maliyeti ve bu ayki yakıt giderinizi görün\n• Benzin, dizel ve LPG karşılaştırması: Yıllık yakıt giderini karşılaştırın\n\nGüncel pompa fiyatını girerek kullanın. Veriler yalnızca telefonunuzda saklanır." },
-    "en": { "title": "Fuel Cost & Trip Calculator", "short": "Calculate trip fuel cost, your car's real consumption and monthly fuel spend.",
-      "full": "Trip cost with round trip, tolls and per-person split; average consumption from distance and litres; a fill-up log with real average and monthly spend; and a petrol vs diesel vs LPG yearly comparison." }
-  },
-  "mevduat": {
-    "pkg": "com.myayla.mevduathesapla", "cat": "Finans",
-    "tr": { "title": "Mevduat Faizi Hesaplama 2027", "short": "Vadeli mevduatın stopaj sonrası net getirisini, bileşik büyümeyi ve hedef birikimi hesaplayın.",
-      "full": "Paranızı vadeli hesaba yatırmadan önce ne kazanacağınızı bilin.\n\n• Net getiri: Anapara, yıllık faiz ve vade (gün) girin; brüt faiz, stopaj kesintisi, net kazanç ve vade sonu toplamı\n• Stopaj otomatik: Vadeye göre güncel oran seçilir (6 aya kadar %17,5, 1 yıla kadar %15, daha uzun %10), dilerseniz değiştirin\n• Bileşik büyüme: Vade sonunda faiziyle birlikte yenilemede birikiminiz nasıl büyür; her ay ek para ekleme seçeneği\n• Hedef birikim: Belirli bir tutara ulaşmak için ayda ne kadar biriktirmeniz gerektiği\n• Banka karşılaştırma: Farklı teklifleri günlük net getiriye göre karşılaştırın\n\nHesaplamalar bilgilendirme amaçlıdır; bankanızın oranları esastır. Yatırım tavsiyesi değildir." },
-    "en": { "title": "Deposit Interest Calculator", "short": "Net return on time deposits after withholding tax, compounding and savings goals.",
-      "full": "Calculate gross interest, withholding tax and net earnings for any term, see compound growth with rollovers, plan a savings goal and compare bank offers by net daily return. For information only, not investment advice." }
-  },
-  "gebelik": {
-    "pkg": "com.myayla.gebelikhaftasi", "cat": "Ebeveynlik",
-    "tr": { "title": "Gebelik Haftası: Doğum Tarihi", "short": "Kaç haftalık hamile olduğunuzu, tahmini doğum tarihinizi ve bebeğin gelişimini görün.",
-      "full": "Hamileliğinizi hafta hafta takip edin.\n\n• Gebelik haftası ve günü, trimester bilgisi\n• Tahmini doğum tarihi ve kalan gün sayısı\n• Son adet tarihi, doktorun verdiği doğum tarihi ya da tüp bebek (3. / 5. gün embriyo transferi) ile hesaplama\n• Bebeğin büyüklüğü: ortalama boy, kilo ve meyve karşılaştırması\n• Önemli tarihler: ikili tarama, detaylı ultrason, şeker yükleme testi dönemleri\n• Haftalara göre gelişim tablosu\n• Paylaş: Haberi sevdiklerinizle paylaşın\n\nVerileriniz yalnızca telefonunuzda saklanır. Bu uygulama tıbbi tavsiye vermez; gebelik takibinizi doktorunuzla yapın." },
-    "en": { "title": "Pregnancy Week & Due Date", "short": "See how far along you are, your due date and your baby's growth.",
-      "full": "Track your pregnancy week by week from your last period, due date or IVF transfer: weeks and days, trimester, due date, baby size and key test windows. Data stays on your device. Not medical advice." }
-  },
-  "gunsayaci": {
-    "pkg": "com.myayla.gunsayaci", "cat": "Verimlilik",
-    "tr": { "title": "Gün Sayacı: Geri Sayım", "short": "Özel günlere kaç gün kaldığını görün, iki tarih arasını ve tarihe gün eklemeyi hesaplayın.",
-      "full": "Doğum günleri, yıl dönümleri, tatil, sınav, düğün... Önemli günlerinize kaç gün kaldığını tek ekranda görün.\n\n• Geri sayım ve geçen gün sayacı (ör. sigarayı bırakalı kaç gün oldu)\n• Her yıl tekrarlanan günler (doğum günü, yıl dönümü)\n• Tarih farkı: İki tarih arası gün, hafta, ay, hafta içi gün ve yıl-ay-gün olarak\n• Gün ekle / çıkar: Bir tarihe gün, iş günü, hafta, ay ya da yıl ekleyin\n• Paylaş\n\nHesap açma yok, veriler telefonunuzda kalır." },
-    "en": { "title": "Day Counter: Countdown", "short": "Count down to special days, see days since, and calculate date differences.",
-      "full": "Countdowns and day-since counters for birthdays, anniversaries and holidays, yearly repeating events, the difference between two dates (days, weeks, weekdays) and adding days, workdays, months or years to a date." }
-  },
-  "karmarji": {
-    "pkg": "com.myayla.karmarji", "cat": "İş",
-    "tr": { "title": "Kâr Marjı Hesaplama: Kâr Oranı", "short": "Kâr marjı, kâr oranı, KDV'li satış fiyatı, pazaryeri fiyatı ve başabaş noktasını hesaplayın.",
-      "full": "Esnaf, e-ticaret satıcıları ve girişimciler için fiyatlandırma aracı.\n\n• Kâr marjı ve kâr oranı (markup): Maliyet ve satış fiyatından kârınızı ve oranlarını görün\n• Satış fiyatı belirleme: İstediğiniz marj ya da kâr oranına göre KDV hariç ve KDV dahil fiyat (%0, %1, %10, %20)\n• Pazaryeri fiyatı: Komisyon, kargo ve hizmet bedelini hesaba katarak istediğiniz net kâra ulaşan satış fiyatı\n• Başabaş noktası: Sabit giderlerinizi karşılamak için kaç adet satmanız gerektiği\n\nHesaplamalar bilgilendirme amaçlıdır; vergi konularında mali müşavirinize danışın." },
-    "en": { "title": "Profit Margin & Markup", "short": "Margin, markup, VAT price, marketplace price and break-even in one app.",
-      "full": "Calculate profit margin and markup, set a selling price from a target margin with VAT, price products for marketplaces including commission, shipping and fees, and find your break-even quantity." }
-  },
-  "mesai": {
-    "pkg": "com.myayla.fazlamesai", "cat": "İş",
-    "tr": { "title": "Fazla Mesai Hesaplama 2027", "short": "İş Kanunu'na göre fazla mesai, hafta tatili ve resmi tatil çalışma ücretinizi hesaplayın.",
-      "full": "Fazla mesai ücretinizi doğru hesaplayın, ay sonunda bordronuzu kontrol edin.\n\n• Aylık brüt, günlük ya da saatlik ücretten saat ücreti (aylık ÷ 225)\n• Fazla mesai (1,5 kat), fazla sürelerle çalışma (1,25 kat), hafta tatili ve resmi/bayram tatili (2 kat) çalışması\n• Brüt tutar ve gelir vergisi diliminize göre tahmini net\n• Mesai takibi: Günlük mesailerinizi kaydedin, aylık toplamı ve yıllık 270 saat sınırını görün\n• Kurallar: 4857 sayılı İş Kanunu'nun fazla çalışma hükümleri özetle\n\nHesaplamalar bilgilendirme amaçlıdır; kesin tutar için bordronuza ve sözleşmenize bakın." },
-    "en": { "title": "Overtime Pay Calculator", "short": "Calculate overtime, rest day and public holiday pay and log your hours.",
-      "full": "Work out your hourly rate and overtime pay with Turkish labour law multipliers (1.25×, 1.5×, 2×), get an estimated net, log your overtime hours and keep an eye on the 270-hour yearly limit." }
-  },
-  "beden": {
-    "pkg": "com.myayla.bedencevir", "cat": "Alışveriş",
-    "tr": { "title": "Beden Numarası Çevirici", "short": "Ayakkabı, giyim, çocuk ve yüzük ölçülerini EU, US, UK arasında çevirin.",
-      "full": "Yurt dışından alışveriş yaparken ya da hediye alırken doğru bedeni seçin.\n\n• Ayakkabı: Ayak uzunluğunuzu (cm) girin, kadın ve erkek için EU/TR, US ve UK numaranızı görün\n• Giyim: Kadın ve erkek beden tablosu (TR/EU, harf, US, UK, göğüs ölçüsü), pantolon bel ölçüleri\n• Çocuk: Yaşa ve boya göre çocuk beden ve ayakkabı tablosu\n• Yüzük: Parmak çevresi ya da yüzük iç çapından TR ve US yüzük numarası\n• Kolay ölçüm ipuçları\n\nİnternet gerekmez. Beden tabloları yaklaşıktır; markadan markaya değişebilir." },
-    "en": { "title": "Size Converter: Shoes & Clothes", "short": "Convert shoe, clothing, kids and ring sizes between EU, US and UK.",
-      "full": "Find your shoe size from foot length, convert women's and men's clothing sizes, check kids' size charts and work out your ring size from finger circumference or ring diameter. Works offline." }
-  },
-  "kura": {
-    "pkg": "com.myayla.kuracek", "cat": "Araçlar",
-    "tr": { "title": "Kura Çekme: Çekiliş ve Takım", "short": "İsim listesinden kura çekin, takım oluşturun, rastgele sayı, zar ve yazı-tura.",
-      "full": "Adil ve hızlı kura için tek uygulama.\n\n• Kura / çekiliş: İsimleri girin, bir ya da birden fazla kazanan seçin (tekrar olsun ya da olmasın)\n• Takım oluşturma: Oyuncuları takım sayısına ya da takım başı kişiye göre rastgele dağıtın\n• Rastgele sayı: Aralık ve adet seçin, tekrarsız sayılar üretin\n• Yazı tura ve zar (1–3 zar)\n• Son kuralar geçmişi ve sonuç paylaşma\n\nRastgelelik cihazın güvenli rastgele sayı üretecini kullanır. İnternet gerekmez." },
-    "en": { "title": "Random Picker: Draw & Teams", "short": "Pick winners from a list, make random teams, numbers, dice and coin flips.",
-      "full": "Draw one or more winners from a list, split players into random teams, generate unique random numbers, flip a coin or roll dice. Uses your device's secure random generator and works offline." }
+  "en": {
+   "title": "Discount Calculator: % Off",
+   "short": "Work out sale prices, savings and stacked discounts in seconds.",
+   "full": "See the real price of any deal: enter the original price and the discount to get the sale price and your savings. Stacked discounts (30% + 20% = 44%, not 50%), reverse calculation of the discount rate or the original price, and a shopping cart that totals your discounted items. No account, data stays on your device."
   }
+ },
+ "vki": {
+  "pkg": "com.myayla.vkihesapla",
+  "cat": "Sağlık ve Fitness",
+  "tr": {
+   "title": "VKİ Hesaplama: Vücut Kitle",
+   "short": "VKİ, sağlıklı kilo aralığı ve ideal kilonuzu öğrenin, kilonuzu takip edin.",
+   "full": "Boyunuzu ve kilonuzu girin; vücut kitle indeksinizi (VKİ / BMI) renkli bir göstergeyle anında görün.\n\n• Dünya Sağlık Örgütü sınıflandırması: zayıf, normal, fazla kilolu, obezite dereceleri\n• Sağlıklı kilo aralığınız ve normale ulaşmak için kaç kilo vermeniz ya da almanız gerektiği\n• Bel çevresi ile bel/boy oranı\n• İdeal kilo: Devine, Robinson, Miller formülleri ve VKİ 22 hedefi\n• Kilo takibi: Ölçümlerinizi kaydedin, değişimi grafikte izleyin\n• Koyu tema, Türkçe ve İngilizce\n\nVerileriniz yalnızca telefonunuzda saklanır. Bu uygulama tıbbi tavsiye vermez; sağlık kararları için doktorunuza danışın."
+  },
+  "en": {
+   "title": "BMI Calculator: Ideal Weight",
+   "short": "Check your BMI, healthy weight range and ideal weight, and log your progress.",
+   "full": "Enter your height and weight to see your body mass index on a colour gauge with the WHO categories, your healthy weight range, waist-to-height ratio, ideal weight by four formulas and a simple weight log with a chart. Data stays on your device. Not medical advice."
+  }
+ },
+ "kalori": {
+  "pkg": "com.myayla.kalorihesapla",
+  "cat": "Sağlık ve Fitness",
+  "tr": {
+   "title": "Kalori Hesaplama: Günlük Diyet",
+   "short": "Günlük kalori ihtiyacınızı, makrolarınızı ve su ihtiyacınızı hesaplayın.",
+   "full": "Kilo vermek, korumak ya da almak için günde kaç kalori almanız gerektiğini öğrenin.\n\n• Bazal metabolizma hızı (Mifflin-St Jeor formülü)\n• Hareket düzeyinize göre günlük enerji harcaması\n• Hedefinize göre günlük kalori: kilo ver, yavaş ver, koru, al\n• Protein, yağ ve karbonhidrat dağılımı (gram olarak)\n• Su takibi: Günlük su ihtiyacınız ve gün içinde içtiğiniz miktar\n• Egzersiz: Yürüyüş, koşu, bisiklet, yüzme gibi aktivitelerde yakılan kalori\n• Güvenli alt sınır uyarısı\n\nVerileriniz yalnızca telefonunuzda kalır. Değerler tahminidir ve tıbbi tavsiye değildir."
+  },
+  "en": {
+   "title": "Calorie Calculator & Macros",
+   "short": "Find your daily calorie needs, macros and water intake.",
+   "full": "Calculate your BMR and daily energy expenditure, get a calorie target for losing, keeping or gaining weight, see protein/fat/carb grams, track your water and estimate calories burned in common exercises. Data stays on your device. Estimates only, not medical advice."
+  }
+ },
+ "ortalama": {
+  "pkg": "com.myayla.notortalamasi",
+  "cat": "Eğitim",
+  "tr": {
+   "title": "Not Ortalaması: GANO Hesapla",
+   "short": "GANO, lise ortalaması ve finalden kaç almanız gerektiğini hesaplayın.",
+   "full": "Öğrenciler için hızlı ve kolay not ortalaması hesaplayıcı.\n\n• Üniversite: Derslerinizi kredi ve harf notuyla (AA–FF) girin, dönem ortalamanızı görün. Önceki GANO ve kredinizi ekleyerek genel ortalamanızı hesaplayın.\n• Lise: Ders saatleri ve dönem puanlarıyla ağırlıklı ortalama; takdir ve teşekkür belgesi durumu.\n• Vize / Final: Vize notunuza göre geçmek için finalden kaç almanız gerektiğini, AA/BA/BB/CC için gereken final notunu öğrenin. Vize etkisi, geçme notu ve final alt sınırını okulunuza göre ayarlayın.\n• Sonuçları paylaşın.\n\nNot sistemleri okuldan okula değişebilir; kendi yönetmeliğinizi kontrol edin."
+  },
+  "en": {
+   "title": "GPA Calculator: Grades",
+   "short": "Semester GPA, CGPA, high-school average and the final grade you need.",
+   "full": "Enter courses with credits and letter grades to get your semester GPA and cumulative GPA, compute a weighted high-school average, and find out what you need on the final to pass or reach each letter grade. Adjustable weights and pass marks."
+  }
+ },
+ "hesapbol": {
+  "pkg": "com.myayla.hesapbolus",
+  "cat": "Finans",
+  "tr": {
+   "title": "Hesap Bölüşme: Adisyon Böl",
+   "short": "Hesabı bölün, bahşiş ekleyin, grup masraflarında kim kime borçlu görün.",
+   "full": "Arkadaşlarla yemekte, tatilde ya da ev arkadaşlarınızla ortak giderlerde hesap karışmasın.\n\n• Eşit bölüşme: Hesap tutarı, kişi sayısı ve bahşiş; kişi başı tutar, istersen yukarı yuvarlama\n• Kişi bazlı: Herkes kendi siparişini öder, ortak kalemler eşit bölünür\n• Grup masrafı: Tatil, ev ya da gezi masraflarını kimin ödediğiyle kaydedin; uygulama en az transferle kimin kime ne kadar ödeyeceğini hesaplar\n• Sonuçları WhatsApp ve diğer uygulamalarla paylaşın\n\nHesap açma yok, internet gerekmez, veriler telefonunuzda kalır."
+  },
+  "en": {
+   "title": "Bill Splitter & Tip Calculator",
+   "short": "Split the bill, add a tip and settle group expenses: who owes whom.",
+   "full": "Split restaurant bills equally or by person, add a tip and round up, and track shared group expenses for trips or flatmates with the fewest transfers to settle up. Share results in one tap. No account, works offline."
+  }
+ },
+ "yakit": {
+  "pkg": "com.myayla.yakithesapla",
+  "cat": "Otomobil ve Araçlar",
+  "tr": {
+   "title": "Yakıt Hesaplama: Yol Masrafı",
+   "short": "Yol masrafı, aracınızın gerçek yakıt tüketimi ve aylık yakıt gideri.",
+   "full": "Yola çıkmadan masrafı bilin, aracınızın gerçekte ne kadar yaktığını öğrenin.\n\n• Yol masrafı: Mesafe, tüketim ve litre fiyatından toplam yakıt tutarı; gidiş-dönüş, otoyol/köprü ücreti ve kişi başı paylaşım\n• Ortalama tüketim: Gidilen yol ve alınan yakıttan 100 km'de kaç litre yaktığınız\n• Yakıt kayıtları: Her fullemede kilometre ve litreyi kaydedin; gerçek ortalamayı, km başı maliyeti ve bu ayki yakıt giderinizi görün\n• Benzin, dizel ve LPG karşılaştırması: Yıllık yakıt giderini karşılaştırın\n\nGüncel pompa fiyatını girerek kullanın. Veriler yalnızca telefonunuzda saklanır."
+  },
+  "en": {
+   "title": "Fuel Cost & Trip Calculator",
+   "short": "Calculate trip fuel cost, your car's real consumption and monthly fuel spend.",
+   "full": "Trip cost with round trip, tolls and per-person split; average consumption from distance and litres; a fill-up log with real average and monthly spend; and a petrol vs diesel vs LPG yearly comparison."
+  }
+ },
+ "mevduat": {
+  "pkg": "com.myayla.mevduathesapla",
+  "cat": "Finans",
+  "tr": {
+   "title": "Mevduat Faizi Hesaplama 2027",
+   "short": "Vadeli mevduatın stopaj sonrası net getirisi, bileşik büyüme ve hedef.",
+   "full": "Paranızı vadeli hesaba yatırmadan önce ne kazanacağınızı bilin.\n\n• Net getiri: Anapara, yıllık faiz ve vade (gün) girin; brüt faiz, stopaj kesintisi, net kazanç ve vade sonu toplamı\n• Stopaj otomatik: Vadeye göre güncel oran seçilir (6 aya kadar %17,5, 1 yıla kadar %15, daha uzun %10), dilerseniz değiştirin\n• Bileşik büyüme: Vade sonunda faiziyle birlikte yenilemede birikiminiz nasıl büyür; her ay ek para ekleme seçeneği\n• Hedef birikim: Belirli bir tutara ulaşmak için ayda ne kadar biriktirmeniz gerektiği\n• Banka karşılaştırma: Farklı teklifleri günlük net getiriye göre karşılaştırın\n\nHesaplamalar bilgilendirme amaçlıdır; bankanızın oranları esastır. Yatırım tavsiyesi değildir."
+  },
+  "en": {
+   "title": "Deposit Interest Calculator",
+   "short": "Net deposit return after withholding tax, compounding and savings goals.",
+   "full": "Calculate gross interest, withholding tax and net earnings for any term, see compound growth with rollovers, plan a savings goal and compare bank offers by net daily return. For information only, not investment advice."
+  }
+ },
+ "gebelik": {
+  "pkg": "com.myayla.gebelikhaftasi",
+  "cat": "Ebeveynlik",
+  "tr": {
+   "title": "Gebelik Haftası: Doğum Tarihi",
+   "short": "Kaç haftalık hamile olduğunuz, tahmini doğum tarihi ve bebeğin gelişimi.",
+   "full": "Hamileliğinizi hafta hafta takip edin.\n\n• Gebelik haftası ve günü, trimester bilgisi\n• Tahmini doğum tarihi ve kalan gün sayısı\n• Son adet tarihi, doktorun verdiği doğum tarihi ya da tüp bebek (3. / 5. gün embriyo transferi) ile hesaplama\n• Bebeğin büyüklüğü: ortalama boy, kilo ve meyve karşılaştırması\n• Önemli tarihler: ikili tarama, detaylı ultrason, şeker yükleme testi dönemleri\n• Haftalara göre gelişim tablosu\n• Paylaş: Haberi sevdiklerinizle paylaşın\n\nVerileriniz yalnızca telefonunuzda saklanır. Bu uygulama tıbbi tavsiye vermez; gebelik takibinizi doktorunuzla yapın."
+  },
+  "en": {
+   "title": "Pregnancy Week & Due Date",
+   "short": "See how far along you are, your due date and your baby's growth.",
+   "full": "Track your pregnancy week by week from your last period, due date or IVF transfer: weeks and days, trimester, due date, baby size and key test windows. Data stays on your device. Not medical advice."
+  }
+ },
+ "gunsayaci": {
+  "pkg": "com.myayla.gunsayaci",
+  "cat": "Verimlilik",
+  "tr": {
+   "title": "Gün Sayacı: Geri Sayım",
+   "short": "Özel günlere geri sayım, iki tarih arası fark ve tarihe gün ekleme.",
+   "full": "Doğum günleri, yıl dönümleri, tatil, sınav, düğün... Önemli günlerinize kaç gün kaldığını tek ekranda görün.\n\n• Geri sayım ve geçen gün sayacı (ör. sigarayı bırakalı kaç gün oldu)\n• Her yıl tekrarlanan günler (doğum günü, yıl dönümü)\n• Tarih farkı: İki tarih arası gün, hafta, ay, hafta içi gün ve yıl-ay-gün olarak\n• Gün ekle / çıkar: Bir tarihe gün, iş günü, hafta, ay ya da yıl ekleyin\n• Paylaş\n\nHesap açma yok, veriler telefonunuzda kalır."
+  },
+  "en": {
+   "title": "Day Counter: Countdown",
+   "short": "Count down to special days, see days since, and calculate date differences.",
+   "full": "Countdowns and day-since counters for birthdays, anniversaries and holidays, yearly repeating events, the difference between two dates (days, weeks, weekdays) and adding days, workdays, months or years to a date."
+  }
+ },
+ "karmarji": {
+  "pkg": "com.myayla.karmarji",
+  "cat": "İş",
+  "tr": {
+   "title": "Kâr Marjı Hesaplama: Kâr Oranı",
+   "short": "Kâr marjı, kâr oranı, KDV'li fiyat, pazaryeri fiyatı ve başabaş noktası.",
+   "full": "Esnaf, e-ticaret satıcıları ve girişimciler için fiyatlandırma aracı.\n\n• Kâr marjı ve kâr oranı (markup): Maliyet ve satış fiyatından kârınızı ve oranlarını görün\n• Satış fiyatı belirleme: İstediğiniz marj ya da kâr oranına göre KDV hariç ve KDV dahil fiyat (%0, %1, %10, %20)\n• Pazaryeri fiyatı: Komisyon, kargo ve hizmet bedelini hesaba katarak istediğiniz net kâra ulaşan satış fiyatı\n• Başabaş noktası: Sabit giderlerinizi karşılamak için kaç adet satmanız gerektiği\n\nHesaplamalar bilgilendirme amaçlıdır; vergi konularında mali müşavirinize danışın."
+  },
+  "en": {
+   "title": "Profit Margin & Markup",
+   "short": "Margin, markup, VAT price, marketplace price and break-even in one app.",
+   "full": "Calculate profit margin and markup, set a selling price from a target margin with VAT, price products for marketplaces including commission, shipping and fees, and find your break-even quantity."
+  }
+ },
+ "mesai": {
+  "pkg": "com.myayla.fazlamesai",
+  "cat": "İş",
+  "tr": {
+   "title": "Fazla Mesai Hesaplama 2027",
+   "short": "İş Kanunu'na göre fazla mesai, hafta tatili ve resmi tatil ücreti.",
+   "full": "Fazla mesai ücretinizi doğru hesaplayın, ay sonunda bordronuzu kontrol edin.\n\n• Aylık brüt, günlük ya da saatlik ücretten saat ücreti (aylık ÷ 225)\n• Fazla mesai (1,5 kat), fazla sürelerle çalışma (1,25 kat), hafta tatili ve resmi/bayram tatili (2 kat) çalışması\n• Brüt tutar ve gelir vergisi diliminize göre tahmini net\n• Mesai takibi: Günlük mesailerinizi kaydedin, aylık toplamı ve yıllık 270 saat sınırını görün\n• Kurallar: 4857 sayılı İş Kanunu'nun fazla çalışma hükümleri özetle\n\nHesaplamalar bilgilendirme amaçlıdır; kesin tutar için bordronuza ve sözleşmenize bakın."
+  },
+  "en": {
+   "title": "Overtime Pay Calculator",
+   "short": "Calculate overtime, rest day and public holiday pay and log your hours.",
+   "full": "Work out your hourly rate and overtime pay with Turkish labour law multipliers (1.25×, 1.5×, 2×), get an estimated net, log your overtime hours and keep an eye on the 270-hour yearly limit."
+  }
+ },
+ "beden": {
+  "pkg": "com.myayla.bedencevir",
+  "cat": "Alışveriş",
+  "tr": {
+   "title": "Beden Numarası Çevirici",
+   "short": "Ayakkabı, giyim, çocuk ve yüzük ölçülerini EU, US, UK arasında çevirin.",
+   "full": "Yurt dışından alışveriş yaparken ya da hediye alırken doğru bedeni seçin.\n\n• Ayakkabı: Ayak uzunluğunuzu (cm) girin, kadın ve erkek için EU/TR, US ve UK numaranızı görün\n• Giyim: Kadın ve erkek beden tablosu (TR/EU, harf, US, UK, göğüs ölçüsü), pantolon bel ölçüleri\n• Çocuk: Yaşa ve boya göre çocuk beden ve ayakkabı tablosu\n• Yüzük: Parmak çevresi ya da yüzük iç çapından TR ve US yüzük numarası\n• Kolay ölçüm ipuçları\n\nİnternet gerekmez. Beden tabloları yaklaşıktır; markadan markaya değişebilir."
+  },
+  "en": {
+   "title": "Size Converter: Shoes, Clothes",
+   "short": "Convert shoe, clothing, kids and ring sizes between EU, US and UK.",
+   "full": "Find your shoe size from foot length, convert women's and men's clothing sizes, check kids' size charts and work out your ring size from finger circumference or ring diameter. Works offline."
+  }
+ },
+ "kura": {
+  "pkg": "com.myayla.kuracek",
+  "cat": "Araçlar",
+  "tr": {
+   "title": "Kura Çekme: Çekiliş ve Takım",
+   "short": "İsim listesinden kura çekin, takım oluşturun, rastgele sayı, zar ve yazı-tura.",
+   "full": "Adil ve hızlı kura için tek uygulama.\n\n• Kura / çekiliş: İsimleri girin, bir ya da birden fazla kazanan seçin (tekrar olsun ya da olmasın)\n• Takım oluşturma: Oyuncuları takım sayısına ya da takım başı kişiye göre rastgele dağıtın\n• Rastgele sayı: Aralık ve adet seçin, tekrarsız sayılar üretin\n• Yazı tura ve zar (1–3 zar)\n• Son kuralar geçmişi ve sonuç paylaşma\n\nRastgelelik cihazın güvenli rastgele sayı üretecini kullanır. İnternet gerekmez."
+  },
+  "en": {
+   "title": "Random Picker: Draw & Teams",
+   "short": "Pick winners from a list, make random teams, numbers, dice and coin flips.",
+   "full": "Draw one or more winners from a list, split players into random teams, generate unique random numbers, flip a coin or roll dice. Uses your device's secure random generator and works offline."
+  }
+ }
 }
