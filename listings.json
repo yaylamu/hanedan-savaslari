@@ -180,5 +180,89 @@
    "short": "Pick winners from a list, make random teams, numbers, dice and coin flips.",
    "full": "Draw one or more winners from a list, split players into random teams, generate unique random numbers, flip a coin or roll dice. Uses your device's secure random generator and works offline."
   }
+ },
+ "alisveris": {
+  "pkg": "com.myayla.alisverislistesi",
+  "cat": "Alışveriş",
+  "tr": {
+   "title": "Alışveriş Listesi: Market",
+   "short": "Market listesi yazın, reyonlara göre otomatik gruplansın, aldıkça işaretleyin.",
+   "full": "Markete gitmeden önce listenizi yazın; uygulama ürünleri reyonlara göre kendisi gruplar, siz de aldıkça işaretlersiniz.\n\n• Otomatik reyon gruplama: Meyve-sebze, et-tavuk, süt-kahvaltılık, fırın, temel gıda, atıştırmalık, temizlik, kişisel bakım\n• Hızlı ekleme: \"2 kg domates\" yazın, miktar ayrı kaydedilsin\n• Miktar ve fiyat: Ürünlere fiyat ekleyin, tahmini toplamı ve sepettekini görün\n• Birden çok liste: Market, pazar, bayram alışverişi için ayrı listeler\n• Sık alınanlar: En çok aldığınız ürünleri tek dokunuşla tekrar ekleyin\n• Listeyi WhatsApp ile eşinize ya da ailenize gönderin\n\nHesap açma yok, internet gerekmez, veriler telefonunuzda kalır."
+  },
+  "en": {
+   "title": "Shopping List: Groceries",
+   "short": "Write your list, have it grouped by aisle automatically and tick items off.",
+   "full": "A simple grocery list that groups items by aisle automatically, with quantities, prices, multiple lists, frequently bought items and sharing. No account, works offline."
+  }
+ },
+ "mutfak": {
+  "pkg": "com.myayla.mutfakolcu",
+  "cat": "Yemek ve İçecek",
+  "tr": {
+   "title": "Mutfak Ölçü Çevirici: Gram",
+   "short": "Su bardağı, çay bardağı, kaşık ve gram dönüşümü; fırın sıcaklığı ve porsiyon.",
+   "full": "Tarifte \"1 su bardağı un\" yazıyor ama terazide tartmak mı istiyorsunuz? Mutfak Ölçü Çevirici tam size göre.\n\n• Malzemeye göre çeviri: Un, şeker, pirinç, süt, yağ, bal ve 20 malzeme için su bardağı, çay bardağı, kahve fincanı, yemek/tatlı/çay kaşığı ve gram\n• Hızlı tablo: Seçtiğiniz malzemenin tüm ölçüleri tek ekranda\n• Fırın: °C ↔ °F çevirisi, gazlı fırın dereceleri, fanlı fırın için ayar\n• Porsiyon: 4 kişilik tarifi 6 kişiye çıkarın, tüm malzemeler otomatik hesaplansın\n\nSu bardağı 200 ml kabul edilmiştir. Gram değerleri yaklaşıktır."
+  },
+  "en": {
+   "title": "Kitchen Converter: Cups to g",
+   "short": "Turkish cup, spoon and gram conversions by ingredient, oven temps and servings.",
+   "full": "Convert Turkish kitchen measures (water glass, tea glass, spoons) to grams for 20 ingredients, see a quick chart, convert oven temperatures and scale recipes to any number of servings."
+  }
+ },
+ "elektrik": {
+  "pkg": "com.myayla.elektrikhesapla",
+  "cat": "Araçlar",
+  "tr": {
+   "title": "Elektrik Tüketimi Hesaplama",
+   "short": "Hangi cihaz ne kadar elektrik harcıyor? Aylık tüketim ve fatura tahmini.",
+   "full": "Elektrik faturanız neden yüksek? Hangi cihazın ne kadar harcadığını görün.\n\n• Evim: Buzdolabı, klima, çamaşır makinesi, termosifon ve 20 hazır cihazı ekleyin; güç, günlük kullanım ve adetle aylık kWh ve TL maliyetini görün\n• Hangi cihaz toplamın yüzde kaçını harcıyor, çubuk grafikle\n• Tek cihaz: Gücü (W) ve kullanım süresini girin; günlük, aylık, yıllık tüketim ve 1 saatlik çalışma maliyeti\n• Sayaç: Sayaç okumalarınızı kaydedin; günlük ortalamanızı ve ay sonu fatura tahmininizi öğrenin\n\nFaturanızdaki birim fiyatı girerek kullanın. Değerler tahminidir."
+  },
+  "en": {
+   "title": "Electricity Cost Calculator",
+   "short": "See how much each appliance uses and estimate your monthly bill.",
+   "full": "Add your appliances to see monthly kWh and cost per device, calculate a single appliance's use, and log meter readings for a daily average and bill estimate."
+  }
+ },
+ "tapu": {
+  "pkg": "com.myayla.tapuharci",
+  "cat": "Finans",
+  "tr": {
+   "title": "Tapu Harcı Hesaplama 2027",
+   "short": "Tapu harcı, ev alım masrafları, kira getirisi ve amortisman süresi.",
+   "full": "Ev alırken ya da satarken ne kadar masraf çıkacağını önceden bilin.\n\n• Tapu harcı: Satış bedelinin %4'ü (alıcı %2 + satıcı %2); emlak vergi değeri kontrolü, döner sermaye ücreti ve harcı kimin ödeyeceği seçimi\n• Alım masrafı: Tapu harcı, emlakçı komisyonu (+KDV), DASK ve sigorta, ekspertiz, kredi tahsis ücreti ve taşınma dahil toplam ek masraf ve nakit ihtiyacı\n• Kira getirisi: Brüt ve net kira getirisi, amortisman süresi (kaç yılda kendini öder)\n\nHesaplamalar bilgilendirme amaçlıdır; kesin tutarı tapu müdürlüğü belirler."
+  },
+  "en": {
+   "title": "Title Deed Fee Calculator",
+   "short": "Turkish title deed fee, home buying costs, rental yield and payback.",
+   "full": "Calculate the 4% Turkish title deed fee split between buyer and seller, total home buying costs including agent fees, insurance and loan fees, and rental yield with payback period."
+  }
+ },
+ "kira": {
+  "pkg": "com.myayla.kiraartis",
+  "cat": "Finans",
+  "tr": {
+   "title": "Kira Artış Hesaplama 2027",
+   "short": "Yasal kira artış oranıyla yeni kiranızı hesaplayın, sözleşmelerinizi takip edin.",
+   "full": "Kira sözleşmeniz yenileniyor mu? Yasal olarak en fazla ne kadar zam yapılabileceğini saniyeler içinde öğrenin.\n\n• Yeni kira: Mevcut kiranızı girin, TÜFE 12 aylık ortalamasına göre artış tutarını ve yeni kirayı görün\n• Güncel oran: Son açıklanan yasal üst sınır tek dokunuşla\n• Sözleşme takibi: Ev sahibi ya da kiracı olarak sözleşmelerinizi ekleyin; bir sonraki artış tarihini, kalan günü ve yeni kirayı görün; 5 yılı dolan sözleşmeler için uyarı\n• Kurallar: Türk Borçlar Kanunu 344. madde ve kira artışına dair temel bilgiler\n\nOranı sözleşmenizin yenilendiği aya göre girin. Hukuki danışmanlık değildir."
+  },
+  "en": {
+   "title": "Rent Increase Calculator",
+   "short": "Work out the legal rent increase and new rent, and track your leases.",
+   "full": "Calculate your new rent with the legal cap (12-month CPI average), track lease renewal dates and amounts, and read the key rules."
+  }
+ },
+ "bavul": {
+  "pkg": "com.myayla.seyahatlistesi",
+  "cat": "Seyahat ve Yerel",
+  "tr": {
+   "title": "Seyahat Listesi: Bavul Hazırla",
+   "short": "Yolculuk türüne göre hazır bavul listesi; hiçbir şeyi unutmadan yola çıkın.",
+   "full": "Tatile, iş seyahatine ya da kampa giderken bir şey unutmayın.\n\n• Hazır listeler: Deniz, kış/kayak, iş, kamp, bebekli ve yurt dışı yolculuklar için hazır maddeler; birden fazla türü birleştirin\n• Kendi maddelerinizi ekleyin, istemediklerinizi silin\n• Hazırlandıkça işaretleyin, ilerlemeyi çubukta görün\n• Yolculuğa kaç gün kaldığını görün\n• Birden çok seyahat, listeyi paylaşma\n\nHesap açma yok, internet gerekmez."
+  },
+  "en": {
+   "title": "Packing List: Travel Checklist",
+   "short": "Ready-made packing lists by trip type so you never forget a thing.",
+   "full": "Create packing lists for beach, ski, business, camping, baby and international trips, add your own items, tick them off with progress and a countdown to departure."
+  }
  }
 }

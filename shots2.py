@@ -13,7 +13,14 @@ SEED={
  'mesai': {'log':[{'id':k,'date':iso(-k*2),'h':[2,3,1.5,4,2,8][k%6],'type':['fm','fm','fm','fm','fm','ht'][k%6],'note':''} for k in range(8)]},
 }
 SEED['vki']['log']=[{'at':now-k*7*D,'kg':round(76.5+k*0.6,1),'b':round((76.5+k*0.6)/1.75**2,1)} for k in range(8)]
-APPS='indirim vki kalori ortalama hesapbol yakit mevduat gebelik gunsayaci karmarji mesai beden kura'.split()
+import sys
+APPS=sys.argv[1:]
+def it(n,a,done=False,q='',p=0): return {'id':n,'n':n,'q':q,'p':p,'a':a,'done':done}
+SEED['alisveris']={'lists':[{'id':1,'name':'Market','items':[it('Domates','meyve',q='1 kg',p=45),it('Muz','meyve',p=70),it('Tavuk göğüs','et',q='1 kg',p=210),it('Süt','sut',q='2 lt',p=80,done=True),it('Yumurta','sut',q='30 adet',p=165),it('Ekmek','firin',done=True,p=15),it('Makarna','kuru',q='2 paket',p=50),it('Bulaşık deterjanı','temizlik',p=120),it('Diş macunu','kisisel',p=75)]},{'id':2,'name':'Pazar','items':[it('Elma','meyve'),it('Ispanak','meyve')]}],'active':1,'freq':{'süt':{'n':'Süt','c':9},'ekmek':{'n':'Ekmek','c':12},'yumurta':{'n':'Yumurta','c':6},'peynir':{'n':'Peynir','c':5},'çay':{'n':'Çay','c':3}}}
+def bi(n,g,d=False): return {'id':n,'n':n,'g':g,'done':d}
+SEED['bavul']={'active':1,'trips':[{'id':1,'name':'Antalya','date':iso(9),'items':[bi('Kimlik / pasaport','Belgeler',True),bi('Bilet / biniş kartı','Belgeler',True),bi('Otel rezervasyonu','Belgeler'),bi('Telefon şarj aleti','Elektronik',True),bi('Powerbank','Elektronik'),bi('Mayo / bikini','Deniz / tatil',True),bi('Güneş kremi','Deniz / tatil'),bi('Güneş gözlüğü','Deniz / tatil',True),bi('Şapka','Deniz / tatil'),bi('Plaj havlusu','Deniz / tatil')]},{'id':2,'name':'Uludağ','date':iso(40),'items':[bi('Mont','Kış / kayak')]}]}
+SEED['elektrik']={'price':3.2,'dev':[{'id':1,'n':'Buzdolabı (A++)','w':150,'hrs':8,'cnt':1},{'id':2,'n':'Çamaşır makinesi','w':2000,'hrs':1,'cnt':1},{'id':3,'n':'Klima (12.000 BTU)','w':1100,'hrs':4,'cnt':1},{'id':4,'n':'Televizyon (LED)','w':100,'hrs':5,'cnt':1},{'id':5,'n':'LED ampul','w':9,'hrs':5,'cnt':8},{'id':6,'n':'Termosifon','w':2000,'hrs':1.5,'cnt':1}],'meter':[]}
+SEED['kira']={'c':[{'id':1,'name':'Kadıköy daire','rent':28000,'date':iso(-340)},{'id':2,'name':'Dükkan','rent':45000,'date':iso(-200)}]}
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')
