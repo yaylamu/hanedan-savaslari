@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.bedencevir",
+  "appName": "Beden Numarası Çevirici",
+  "webDir": "dist",
+  "backgroundColor": "#9333ea",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#9333ea", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#9333ea" }
+  }
+}

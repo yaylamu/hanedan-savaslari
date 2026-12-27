@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Beden Numarası Çevirici</string>
+    <string name="title_activity_main">Beden Numarası Çevirici</string>
+    <string name="package_name">com.myayla.bedencevir</string>
+    <string name="custom_url_scheme">com.myayla.bedencevir</string>
+</resources>
