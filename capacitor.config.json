@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.borcdefteri",
+  "appName": "Borç Defteri",
+  "webDir": "dist",
+  "backgroundColor": "#16a34a",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#16a34a", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#16a34a" }
+  }
+}

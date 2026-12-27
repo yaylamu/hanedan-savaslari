@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Borç Defteri</string>
+    <string name="title_activity_main">Borç Defteri</string>
+    <string name="package_name">com.myayla.borcdefteri</string>
+    <string name="custom_url_scheme">com.myayla.borcdefteri</string>
+</resources>
