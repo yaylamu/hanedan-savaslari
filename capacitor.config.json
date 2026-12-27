@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.tavlakahvesi",
+  "appName": "Tavla Kahvesi",
+  "webDir": "dist",
+  "backgroundColor": "#7c4a1e",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#7c4a1e", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#7c4a1e" }
+  }
+}
