@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.elektrikhesapla",
+  "appName": "Elektrik Tüketimi",
+  "webDir": "dist",
+  "backgroundColor": "#ca8a04",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#ca8a04", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#ca8a04" }
+  }
+}

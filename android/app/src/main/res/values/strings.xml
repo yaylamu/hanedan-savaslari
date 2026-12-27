@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Elektrik Tüketimi</string>
+    <string name="title_activity_main">Elektrik Tüketimi</string>
+    <string name="package_name">com.myayla.elektrikhesapla</string>
+    <string name="custom_url_scheme">com.myayla.elektrikhesapla</string>
+</resources>
