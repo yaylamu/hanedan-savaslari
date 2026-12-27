@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.kronometre",
+  "appName": "Kronometre ve Zamanlayıcı",
+  "webDir": "dist",
+  "backgroundColor": "#f97316",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#f97316", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#f97316" }
+  }
+}
