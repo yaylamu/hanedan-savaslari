@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.kidemhesapla",
+  "appName": "Kıdem Tazminatı",
+  "webDir": "dist",
+  "backgroundColor": "#1e3a8a",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#1e3a8a", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#1e3a8a" }
+  }
+}

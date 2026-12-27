@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kıdem Tazminatı</string>
+    <string name="title_activity_main">Kıdem Tazminatı</string>
+    <string name="package_name">com.myayla.kidemhesapla</string>
+    <string name="custom_url_scheme">com.myayla.kidemhesapla</string>
+</resources>
