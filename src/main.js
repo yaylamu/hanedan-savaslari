@@ -23,7 +23,7 @@ const DEF = () => ({
   bikes: [{ id: 'cg', paint: null, smoke: 0, up: { engine: 0, brake: 0, tire: 0 }, smokes: [0] }], active: 0,
   fuel: 8, bikeHp: 100, seized: false, needs: { hunger: 80, thirst: 80, energy: 90 }, hp: 100,
   house: -1, furniture: [], pigeons: 0, fedDay: 0, lastPigeonDay: 0,
-  rep: { karga: 0, takla: 0 }, jobsDay: {}, stuntDay: 0, stuntLvl: 0, gangJobDay: 0,
+  rep: { karga: 0, takla: 0 }, jobsDay: {}, stuntDay: 0, stuntLvl: 0, gangJobDay: 0, raceDay: 0, raceLvl: 0, raceBest: 0,
   time: DAY_LEN * 0.35, pos: null, bikePos: null,
   stats: { jobs: 0, earned: 0, bestWheelie: 0, bestDrift: 0, km: 0, fights: 0 },
   tut: 0, settings: { sound: true, music: false, vib: true, quality: 'auto', cam: 'tp', lang: null }
@@ -81,7 +81,7 @@ async function boot() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); engine(false); } });
   setInterval(save, 15000);
   $('#splash')?.remove();
-  window.__mm = { G, npc, applyBike, BIKES, S: () => S, setS: o => Object.assign(S, o), press, dialog, closeTop, openMenu, startJob, taxiTalk, offerKoli, coopMenu, estateTalk, sleep, garageMenu, get job() { return job; } };
+  window.__mm = { G, npc, applyBike, BIKES, S: () => S, setS: o => Object.assign(S, o), press, dialog, closeTop, openMenu, startJob, taxiTalk, offerKoli, coopMenu, estateTalk, sleep, garageMenu, startRace, get job() { return job; } };
   last = performance.now(); requestAnimationFrame(loop);
   if (S.tut === 0) setTimeout(intro, 600);
 }
@@ -473,6 +473,7 @@ function completeJob() {
   if (job.kind === 'koli') { G.p.carry = null; removeCarry(); }
   if (job.kind === 'gang') { npc.rep[job.giver] = Math.min(100, npc.rep[job.giver] + 30); npc.rep[job.target] = Math.max(-100, npc.rep[job.target] - 40); }
   if (job.kind === 'stunt') { S.stuntLvl++; }
+  if (job.kind === 'race') { S.raceLvl++; bonus = Math.round(Math.max(0, job.timeLeft) * 12); msg = tx('Mahallenin en hızlısı sensin!', 'Fastest rider in the hood!'); }
   S.stats.jobs++;
   addMoney(pay + bonus);
   popup(tx('İŞ TAMAM', 'JOB DONE'), money(pay) + (bonus > 0 ? ' + ' + money(bonus) + tx(' bahşiş', ' tip') : ''), '#ffd54f');
@@ -490,6 +491,16 @@ function updateJob(dt) {
   if (!job) return;
   const p = G.p;
   if (job.timeLeft != null && !G.paused && !dialogOpen) { job.timeLeft -= dt; if (job.timeLeft <= 0 && job.kind !== 'taxi' && job.kind !== 'koli') return failJob(tx('Süre doldu!', 'Time\'s up!')); }
+  if (job.kind === 'race') {
+    if (p.mode !== 'bike' && p.mode !== 'crash') return failJob(tx('Yarışta motordan inilmez!', 'You can\'t get off during a race!'));
+    if (Math.hypot(job.target.x - p.x, job.target.z - p.z) < 7) {
+      job.idx++; sfx('coin'); haptic.tap();
+      if (job.idx >= job.cps.length) { const tm = job.start - job.timeLeft; if (!S.raceBest || tm < S.raceBest) S.raceBest = tm; return completeJob(); }
+      job.target = { ...job.cps[job.idx], name: tx(`${job.idx + 1}. nokta`, `Checkpoint ${job.idx + 1}`) };
+      job.label = tx(`Sokak yarışı ${job.idx + 1}/${job.cps.length}`, `Street race ${job.idx + 1}/${job.cps.length}`);
+    }
+    return;
+  }
   if (job.kind === 'deliver' && Math.hypot(job.target.x - p.x, job.target.z - p.z) < 4 && Math.abs(p.v) < 6) completeJob();
   else if (job.kind === 'taxi') {
     if (job.stage === 'pick') { if (p.mode === 'bike' && Math.hypot(job.pickup.x - p.x, job.pickup.z - p.z) < 4 && Math.abs(p.v) < 3) { job.stage = 'drop'; addPassenger(); toast(tx(`Yolcu bindi: ${job.target.name}`, `Passenger on: ${job.target.name}`)); } }
@@ -581,6 +592,7 @@ function garageMenu() {
     <div class="sect"><h4>${tx('Boya', 'Paint')} (₺400)</h4><div id="gPaint" class="swatches"></div></div>
     <div class="sect"><h4>${tx('Egzoz dumanı rengi', 'Exhaust smoke color')}</h4><div id="gSmoke" class="swatches"></div></div>
     <div class="sect"><h4>${tx('Usta\'nın meydan okuması', 'Kemal\'s challenge')}</h4><button class="btn" id="gStunt" ${!stuntReady || job ? 'disabled' : ''}>${stuntReady ? stuntDesc() : tx('Yarın yeni meydan okuma', 'New challenge tomorrow')}</button></div>
+    <div class="sect"><h4>${tx('Sokak yarışı', 'Street race')}</h4><p class="small">${tx('Kontrol noktalarını sırayla geç, süre bitmeden bitişe ulaş.', 'Hit the checkpoints in order before time runs out.')}${S.raceBest ? ' ' + tx(`En iyi: ${S.raceBest.toFixed(1)} sn`, `Best: ${S.raceBest.toFixed(1)}s`) : ''}</p><button class="btn" id="gRace" ${S.raceDay === G.day() || job || b.seized ? 'disabled' : ''}>${S.raceDay === G.day() ? tx('Yarın yeni yarış', 'New race tomorrow') : raceDesc()}</button></div>
   `, body => {
     body.querySelector('#gRep').onclick = () => { if (spend(rep)) { b.hp = 100; sfx('build'); garageMenu(); } };
     body.querySelector('#gTow').onclick = () => { if (b.seized) return toast(tx('Motor tefecide!', 'The bike is at the lender!')); if (spend(TOW_PRICE)) { const t = G.world.shops.find(s => s.type === 'tamirci'); Object.assign(b, { x: t.door.x - 1, z: t.door.z + 2.5 }); G.p.pushing = false; toast(tx('Motorun kapıda.', 'Your bike is outside.')); } };
@@ -601,11 +613,29 @@ function garageMenu() {
       b2.onclick = () => { if (!owned) { if (!spend(s.price)) return; bk.smokes = [...(bk.smokes || [0]), i]; } bk.smoke = i; applyBike(); sfx('coin'); save(); garageMenu(); };
       sm.appendChild(b2);
     });
+    body.querySelector('#gRace').onclick = () => { closePanel(); startRace(); };
     const st = body.querySelector('#gStunt');
     st.onclick = () => { closePanel(); const lv = S.stuntLvl; const isW = lv % 2 === 0; const need = isW ? 3 + Math.floor(lv / 2) * 2 : 2 + Math.floor(lv / 2) * 1.5; S.stuntDay = G.day(); startJob({ kind: 'stunt', stunt: isW ? 'wheelie' : 'drift', need, pay: 250 + lv * 100, label: isW ? tx(`${need} saniye tek teker yap`, `Do a ${need}s wheelie`) : tx(`${need} saniye drift at`, `Drift for ${need}s`) }); };
   });
 }
 function stuntDesc() { const lv = S.stuntLvl, isW = lv % 2 === 0; const need = isW ? 3 + Math.floor(lv / 2) * 2 : 2 + Math.floor(lv / 2) * 1.5; return (isW ? tx(`${need} sn tek teker`, `${need}s wheelie`) : tx(`${need} sn drift`, `${need}s drift`)) + ` — ${money(250 + lv * 100)}`; }
+function raceDesc() { const lv = S.raceLvl; return tx(`${5 + Math.min(lv, 5)} nokta — ${money(400 + lv * 150)}`, `${5 + Math.min(lv, 5)} checkpoints — ${money(400 + lv * 150)}`); }
+function startRace() {
+  const lv = S.raceLvl, n = 5 + Math.min(lv, 5);
+  const pts = []; let last = { x: G.p.x, z: G.p.z };
+  for (let k = 0; k < n; k++) {
+    let c, tries = 0;
+    do { c = { x: roadLine((Math.random() * (N + 1)) | 0), z: roadLine((Math.random() * (N + 1)) | 0) }; tries++; }
+    while (tries < 40 && (Math.hypot(c.x - last.x, c.z - last.z) < 45 || Math.hypot(c.x - last.x, c.z - last.z) > 140 || pts.some(q => q.x === c.x && q.z === c.z)));
+    pts.push(c); last = c;
+  }
+  let dist = 0; last = { x: G.p.x, z: G.p.z }; for (const c of pts) { dist += Math.abs(c.x - last.x) + Math.abs(c.z - last.z); last = c; }
+  const def = BIKES.find(d => d.id === S.bikes[S.active].id), v = Math.min(def.max, 30) * 0.62;
+  const time = Math.round(dist / v + 8 - Math.min(lv, 8));
+  S.raceDay = G.day();
+  startJob({ kind: 'race', cps: pts, idx: 0, target: { ...pts[0], name: tx('1. nokta', 'Checkpoint 1') }, timeLeft: time, start: time, pay: 400 + lv * 150, label: tx(`Sokak yarışı 1/${n}`, `Street race 1/${n}`) });
+  toast(tx('Yarış başladı! Sarı noktaları sırayla geç.', 'Race on! Hit the yellow markers in order.'), 2500);
+}
 function dealerMenu() {
   panel(tx('Motor Galerisi', 'Bike Dealer'), `<div class="list" id="dl"></div>`, body => {
     const dl = body.querySelector('#dl');

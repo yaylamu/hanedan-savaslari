@@ -128,8 +128,10 @@ export class Human {
 export const BIKES = [
   { id: 'scooter', tr: 'Mobilet 50', en: 'Moped 50', price: 9000, max: 16, acc: 6.5, turn: 2.6, grip: 0.9, tank: 6, wh: 1.25, color: 0xe53935, style: 'scooter' },
   { id: 'cg', tr: 'Kırmızı CG 125', en: 'Red CG 125', price: 0, max: 21, acc: 8, turn: 2.4, grip: 0.85, tank: 10, wh: 1.0, color: 0xc62828, style: 'classic' },
+  { id: 'kurye', tr: 'Kurye 150', en: 'Courier 150', price: 15000, max: 22, acc: 8.5, turn: 2.55, grip: 0.92, tank: 9, wh: 1.1, color: 0xeceff1, style: 'scooter', box: true },
   { id: 'enduro', tr: 'Arazi 250', en: 'Enduro 250', price: 22000, max: 25, acc: 10, turn: 2.5, grip: 0.95, tank: 11, wh: 1.15, color: 0xff9800, style: 'enduro' },
   { id: 'naked', tr: 'Naked 400', en: 'Naked 400', price: 48000, max: 31, acc: 12, turn: 2.35, grip: 0.9, tank: 13, wh: 1.05, color: 0x263238, style: 'naked' },
+  { id: 'cafe', tr: 'Kafe Yarışçı 500', en: 'Cafe Racer 500', price: 62000, max: 33, acc: 12.5, turn: 2.3, grip: 0.92, tank: 12, wh: 1.0, color: 0x1b5e20, style: 'naked', cafe: true },
   { id: 'chopper', tr: 'Kruvazör 650', en: 'Cruiser 650', price: 75000, max: 29, acc: 10.5, turn: 1.9, grip: 0.8, tank: 16, wh: 0.75, color: 0x4a148c, style: 'chopper' },
   { id: 'sport', tr: 'Süper Sport 1000', en: 'Super Sport 1000', price: 140000, max: 42, acc: 16, turn: 2.2, grip: 1.0, tank: 15, wh: 1.2, color: 0x1565c0, style: 'sport' }
 ];
@@ -273,6 +275,21 @@ export class Bike {
       seatTop = new THREE.Vector3(0, seatY + 0.07, seatZ + 0.02);
     }
     if (!this.exhaust) this.exhaust = new THREE.Vector3(0.18, 0.25, -0.25);
+    // kurye çantası: sele arkasında taşıyıcı + kutu
+    if (this.def.box) {
+      const by = (seatTop?.y ?? 0.55) + 0.02, bz = (seatTop?.z ?? 0.2) - 0.42;
+      add(new THREE.BoxGeometry(0.34, 0.02, 0.32), VM.black(), 0, by - 0.02, bz);
+      const box = add(new THREE.BoxGeometry(0.42, 0.36, 0.4), pbr(0xd84315, 0.55, 0.05), 0, by + 0.17, bz);
+      add(new THREE.BoxGeometry(0.43, 0.04, 0.41), pbr(0x3e2723, 0.6, 0), 0, by + 0.3, bz);
+      add(new THREE.BoxGeometry(0.2, 0.08, 0.01), pbr(0xffffff, 0.4, 0), 0, by + 0.2, bz - 0.205);
+      void box;
+    }
+    // kafe yarışçı: tek kişilik kambur sele + yuvarlak far kubbesi
+    if (this.def.cafe) {
+      const sy = (seatTop?.y ?? 0.6), sz = (seatTop?.z ?? 0.2);
+      add(ell(0.13, 1.0, 0.75, 1.3), VM.paint(color), 0, sy + 0.03, sz - 0.2);
+      add(ell(0.11, 1, 1, 0.6), VM.black(), 0, sy + 0.32, this.wb - 0.02);
+    }
     // sürücü kalçası sele üstüne oturur
     this.seatPos = seatTop;
     g.traverse(o => { if (o.isMesh) o.castShadow = true; });
