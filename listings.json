@@ -264,5 +264,89 @@
    "short": "Ready-made packing lists by trip type so you never forget a thing.",
    "full": "Create packing lists for beach, ski, business, camping, baby and international trips, add your own items, tick them off with progress and a countdown to departure."
   }
+ },
+ "su": {
+  "pkg": "com.myayla.suhatirlatici",
+  "cat": "Sağlık ve Fitness",
+  "tr": {
+   "title": "Su İçme Hatırlatıcı: Su Takibi",
+   "short": "Günlük su hedefini belirle, tek dokunuşla kaydet, hatırlatmalarla unutma.",
+   "full": "Gün içinde yeterince su içmeyi unutuyor musunuz? Su İçme Hatırlatıcı sizin için takip etsin.\n\n• Kişisel hedef: Kilonuza, spor yapıp yapmadığınıza ve havaya göre günlük su ihtiyacınız\n• Tek dokunuşla kayıt: Çay bardağından 750 ml şişeye kadar hazır bardak boyları\n• İlerleme halkası: Hedefin yüzde kaçında olduğunuzu bir bakışta görün\n• Hatırlatmalar: Seçtiğiniz saat aralığında 60, 90, 120 ya da 180 dakikada bir bildirim\n• Geçmiş: Son 7 günün grafiği, günlük ortalama ve hedef serisi\n\nHesap açma yok, verileriniz yalnızca telefonunuzda kalır."
+  },
+  "en": {
+   "title": "Water Reminder: Drink Tracker",
+   "short": "Set a daily water goal, log in one tap and get reminders.",
+   "full": "Personal daily water goal, one-tap logging with cup sizes, a progress ring, reminders at your chosen interval and a 7-day history with streaks."
+  }
+ },
+ "ilac": {
+  "pkg": "com.myayla.ilachatirlatici",
+  "cat": "Sağlık ve Fitness",
+  "tr": {
+   "title": "İlaç Hatırlatıcı: Hap Takibi",
+   "short": "İlaç saatlerini kaydedin, zamanı gelince bildirim alın, aldıklarınızı izleyin.",
+   "full": "İlacınızı içmeyi unutmayın.\n\n• İlaçlarınızı, dozlarını ve günde birden fazla saati ekleyin\n• Zamanı gelince bildirim alın\n• Bugün ekranında her dozu \"Aldım\" ya da \"Atla\" ile işaretleyin\n• Kalan hap sayısını takip edin; azaldığında uyarı alın\n• Aç/tok karnına gibi notlar ekleyin\n• Son 14 günün geçmişi\n\nVerileriniz yalnızca telefonunuzda saklanır. Bu uygulama yalnızca hatırlatma yapar, tıbbi tavsiye vermez."
+  },
+  "en": {
+   "title": "Pill Reminder: Med Tracker",
+   "short": "Save your medicine times, get notified and track what you've taken.",
+   "full": "Add medicines with doses and times, get daily reminders, mark doses as taken or skipped, track pills left with low-stock alerts and see a 14-day history. Not medical advice."
+  }
+ },
+ "odak": {
+  "pkg": "com.myayla.odakzamanlayici",
+  "cat": "Verimlilik",
+  "tr": {
+   "title": "Odak Zamanlayıcı: Pomodoro",
+   "short": "Pomodoro tekniğiyle odaklanın: çalışma ve mola döngüsü, istatistik ve seri.",
+   "full": "Ders çalışırken ya da çalışırken dağılmayın. Pomodoro tekniğiyle 25 dakika odaklanın, 5 dakika mola verin.\n\n• Odak, kısa mola ve uzun mola döngüsü\n• Süre bitince bildirim; uygulama kapalıyken de\n• Süreleri kendinize göre ayarlayın (25/5, 50/10, 90/15 hazır)\n• Ne üzerinde çalıştığınızı etiketleyin\n• İstatistik: Bugün, son 7 gün, konulara göre süre ve günlük seri\n\nHesap açma yok, internet gerekmez."
+  },
+  "en": {
+   "title": "Focus Timer: Pomodoro",
+   "short": "Stay focused with the Pomodoro technique: work, breaks, stats and streaks.",
+   "full": "Pomodoro timer with focus, short and long breaks, notifications when time is up, custom durations, topic labels and stats with daily streaks."
+  }
+ },
+ "abonelik": {
+  "pkg": "com.myayla.aboneliktakip",
+  "cat": "Finans",
+  "tr": {
+   "title": "Abonelik Takip: Aylık Gider",
+   "short": "Tüm abonelikleriniz bir arada: aylık toplam ve yenileme günleri.",
+   "full": "Netflix, Spotify, YouTube Premium, internet, telefon, spor salonu… Her ay ne kadar ödediğinizi biliyor musunuz?\n\n• Tüm abonelikler tek listede, en yakın yenileme en üstte\n• Aylık ve yıllık toplam gider\n• Haftalık, aylık ve yıllık ödeme desteği\n• Yenilemeden 1 gün önce hatırlatma bildirimi\n• Takvim görünümü: Bu ay hangi gün ne ödeyeceksiniz\n• Kategori dağılımı: Paranız en çok nereye gidiyor\n\nHesap açma yok, banka bilgisi istemez, veriler telefonunuzda kalır."
+  },
+  "en": {
+   "title": "Subscription Tracker",
+   "short": "See all your subscriptions, monthly total and renewal dates in one place.",
+   "full": "Track all subscriptions with monthly and yearly totals, renewal reminders one day before, a calendar view and a category breakdown. No bank login needed."
+  }
+ },
+ "borc": {
+  "pkg": "com.myayla.borcdefteri",
+  "cat": "Finans",
+  "tr": {
+   "title": "Borç Defteri: Alacak Verecek",
+   "short": "Kime ne borç verdiniz, kime borçlusunuz? Kayıt tutun, hatırlatma alın.",
+   "full": "Arkadaşınıza verdiğiniz borcu ya da ödemeniz gereken tutarı unutmayın.\n\n• Kişi bazında alacak ve borç bakiyesi\n• Kısmi ödemeleri kaydedin, kalan tutarı görün\n• Vade tarihi ekleyin, o gün bildirim alın\n• Kişiye kibar bir hatırlatma mesajını WhatsApp ile gönderin\n• Toplam alacak, borç ve net durum\n\nHesap açma yok, verileriniz yalnızca telefonunuzda saklanır."
+  },
+  "en": {
+   "title": "Debt Book: IOU Tracker",
+   "short": "Record who owes you and whom you owe, with reminders.",
+   "full": "Track money you lent and borrowed per person, record partial payments, set due dates with reminders and send a friendly reminder message."
+  }
+ },
+ "kronometre": {
+  "pkg": "com.myayla.kronometre",
+  "cat": "Araçlar",
+  "tr": {
+   "title": "Kronometre ve Zamanlayıcı",
+   "short": "Turlu kronometre, bildirimli geri sayım ve yumurta, çay gibi hazır süreler.",
+   "full": "Basit ve hızlı kronometre ve zamanlayıcı.\n\n• Kronometre: Salise hassasiyeti, tur kaydı, en hızlı ve en yavaş tur işareti\n• Zamanlayıcı: Dakika ve saniye seçin; süre bitince sesli uyarı, titreşim ve bildirim\n• Hazır süreler: Rafadan ve katı yumurta, çay demlenmesi, makarna, plank, kısa uyku, fırın\n• Etiket ekleyin\n\nİnternet gerekmez."
+  },
+  "en": {
+   "title": "Stopwatch & Timer",
+   "short": "Lap stopwatch, countdown with notifications and handy presets.",
+   "full": "Stopwatch with laps and best/worst lap markers, countdown timer with sound, vibration and notification, plus presets for eggs, tea, pasta, plank and naps."
+  }
  }
 }
