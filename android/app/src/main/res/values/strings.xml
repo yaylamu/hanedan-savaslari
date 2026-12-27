@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Su İçme Hatırlatıcı</string>
+    <string name="title_activity_main">Su İçme Hatırlatıcı</string>
+    <string name="package_name">com.myayla.suhatirlatici</string>
+    <string name="custom_url_scheme">com.myayla.suhatirlatici</string>
+</resources>

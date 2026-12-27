@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.suhatirlatici",
+  "appName": "Su İçme Hatırlatıcı",
+  "webDir": "dist",
+  "backgroundColor": "#0ea5e9",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#0ea5e9", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#0ea5e9" }
+  }
+}
