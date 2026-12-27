@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mutfak Ölçü Çevirici</string>
+    <string name="title_activity_main">Mutfak Ölçü Çevirici</string>
+    <string name="package_name">com.myayla.mutfakolcu</string>
+    <string name="custom_url_scheme">com.myayla.mutfakolcu</string>
+</resources>

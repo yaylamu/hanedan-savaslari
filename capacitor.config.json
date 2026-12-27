@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.mutfakolcu",
+  "appName": "Mutfak Ölçü Çevirici",
+  "webDir": "dist",
+  "backgroundColor": "#c2410c",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#c2410c", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#c2410c" }
+  }
+}
