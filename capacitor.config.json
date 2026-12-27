@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.vkihesapla",
+  "appName": "Vücut Kitle İndeksi",
+  "webDir": "dist",
+  "backgroundColor": "#0891b2",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#0891b2", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#0891b2" }
+  }
+}
