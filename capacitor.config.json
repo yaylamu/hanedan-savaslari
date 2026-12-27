@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.gebelikhaftasi",
+  "appName": "Gebelik Haftası",
+  "webDir": "dist",
+  "backgroundColor": "#db2777",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#db2777", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#db2777" }
+  }
+}

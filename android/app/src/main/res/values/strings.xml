@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Gebelik Haftası</string>
+    <string name="title_activity_main">Gebelik Haftası</string>
+    <string name="package_name">com.myayla.gebelikhaftasi</string>
+    <string name="custom_url_scheme">com.myayla.gebelikhaftasi</string>
+</resources>
