@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Yüzde Hesaplama</string>
+    <string name="title_activity_main">Yüzde Hesaplama</string>
+    <string name="package_name">com.myayla.yuzdehesapla</string>
+    <string name="custom_url_scheme">com.myayla.yuzdehesapla</string>
+</resources>

@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.yuzdehesapla",
+  "appName": "Yüzde Hesaplama",
+  "webDir": "dist",
+  "backgroundColor": "#7c3aed",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#7c3aed", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#7c3aed" }
+  }
+}
