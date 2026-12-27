@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mevduat Faizi</string>
+    <string name="title_activity_main">Mevduat Faizi</string>
+    <string name="package_name">com.myayla.mevduathesapla</string>
+    <string name="custom_url_scheme">com.myayla.mevduathesapla</string>
+</resources>
