@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.kalorihesapla",
+  "appName": "Kalori Hesaplama",
+  "webDir": "dist",
+  "backgroundColor": "#ea580c",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#ea580c", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#ea580c" }
+  }
+}
