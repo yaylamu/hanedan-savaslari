@@ -68,7 +68,7 @@ function renderLog(page) {
   }
   const list = h('div', { class: 'list' });
   L.forEach((x, i) => { const prev = L[i + 1]; const c = prev ? x.L / (x.odo - prev.odo) * 100 : null;
-    list.append(h('div', { class: 'item' }, h('div', { class: 'ic' }, '⛽'), h('div', { class: 'tx' }, h('b', {}, `${fmt.num(x.odo)} km · ${fmt.num(x.L, 2)} L`), h('small', {}, fmt.date(x.at) + (c ? ` · ${fmt.num(c, 1)} L/100km` : ''))),
+    list.append(h('div', { class: 'item' }, h('div', { class: 'ic', html: ICONS.pump }), h('div', { class: 'tx' }, h('b', {}, `${fmt.num(x.odo)} km · ${fmt.num(x.L, 2)} L`), h('small', {}, fmt.date(x.at) + (c ? ` · ${fmt.num(c, 1)} L/100km` : ''))),
       h('div', { class: 'rt' }, x.tl ? fmt.money(x.tl) : ''), h('button', { class: 'ib', html: ICON.trash, onclick: async () => { if (await confirmBox(tx('Kayıt silinsin mi?', 'Delete entry?'), tx('Sil', 'Delete'))) { L.splice(i, 1); save(); rerender(); } } }))); });
   page.append(list);
 }
