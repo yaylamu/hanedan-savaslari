@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Yaş ve Tarih</string>
+    <string name="title_activity_main">Yaş ve Tarih</string>
+    <string name="package_name">com.myayla.yashesapla</string>
+    <string name="custom_url_scheme">com.myayla.yashesapla</string>
+</resources>
