@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.alisverislistesi",
+  "appName": "Alışveriş Listesi",
+  "webDir": "dist",
+  "backgroundColor": "#059669",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#059669", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#059669" }
+  }
+}

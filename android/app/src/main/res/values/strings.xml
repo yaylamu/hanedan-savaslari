@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Alışveriş Listesi</string>
+    <string name="title_activity_main">Alışveriş Listesi</string>
+    <string name="package_name">com.myayla.alisverislistesi</string>
+    <string name="custom_url_scheme">com.myayla.alisverislistesi</string>
+</resources>
