@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.seyahatlistesi",
+  "appName": "Seyahat Listesi",
+  "webDir": "dist",
+  "backgroundColor": "#0284c7",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#0284c7", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#0284c7" }
+  }
+}

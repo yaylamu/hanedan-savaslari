@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Seyahat Listesi</string>
+    <string name="title_activity_main">Seyahat Listesi</string>
+    <string name="package_name">com.myayla.seyahatlistesi</string>
+    <string name="custom_url_scheme">com.myayla.seyahatlistesi</string>
+</resources>
