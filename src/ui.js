@@ -75,15 +75,16 @@ function buildShell() {
   }
   selectTab(0);
 }
-export function selectTab(i) {
+export function selectTab(i, keep = false) {
+  const prev = keep ? ($('#main')?.scrollTop || 0) : 0;
   app.tab = i; const t = app.cfg.tabs[i];
   $$('.tab').forEach((b, k) => b.classList.toggle('on', k === i));
   const m = $('#main'); m.innerHTML = ''; m.scrollTop = 0;
   const page = h('div', { class: 'page' }); m.append(page);
   t.render(page);
-  haptic.tap();
+  if (prev) m.scrollTop = prev; else haptic.tap();
 }
-export function rerender() { selectTab(app.tab); }
+export function rerender() { selectTab(app.tab, true); }
 
 /* ---------------- Bileşenler ---------------- */
 export function card(title, ...kids) { return h('section', { class: 'card' }, title ? h('h2', {}, title) : null, ...kids); }
