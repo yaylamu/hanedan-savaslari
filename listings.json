@@ -362,5 +362,19 @@
   },
   "pkg": "com.myayla.tavlakahvesi",
   "cat": "Masa Oyunları (Oyun)"
+ },
+ "pisti": {
+  "pkg": "com.myayla.kahvedepisti",
+  "cat": "Kart (Oyun)",
+  "tr": {
+   "title": "Kahvede Pişti: Kart Oyunu",
+   "short": "Bilgisayara karşı klasik pişti. İnternetsiz, hesap açmadan hemen oyna.",
+   "full": "Kahvehane masasının vazgeçilmez kart oyunu pişti, şimdi telefonunda.\n\nKahvede Pişti, gerçek yeşil çuha masası ve özel desenli kartlarıyla klasik pişti oyununu internet gerektirmeden oynamanı sağlar.\n\n• Üç farklı rakip: Kolay, Orta ve Zor. Zor rakip atılan kartları aklında tutar.\n• Oyun 51, 101 veya 151 sayıya\n• Pişti 10, vale pişti 20 sayı\n• As, vale, sinek 2'li, karo 10'lu ve en çok kart puanları\n• Her el sonunda ayrıntılı puan tablosu\n• Alabileceğin kartlar istersen işaretlenir\n• Yarıda kalan oyun otomatik kaydedilir\n• Kazanma oranı, pişti sayısı ve en yüksek el istatistikleri\n• Türkçe ve İngilizce\n\nHesap açmanız gerekmez, kişisel bilgi toplanmaz, internet bağlantısı gerekmez.\n\nUygulama simgesi ve tanıtım görselleri yapay zekâ ile üretilmiştir."
+  },
+  "en": {
+   "title": "Kahvede Pişti: Card Game",
+   "short": "Classic Turkish Pişti card game against the computer. Offline, no account.",
+   "full": "Pişti, the classic card game of Turkish tea houses, now on your phone.\n\nKahvede Pişti brings the game to a green felt table with custom-designed cards, fully offline.\n\n• Three opponents: Easy, Medium and Hard. The hard opponent remembers played cards.\n• Play to 51, 101 or 151 points\n• Pişti scores 10, a jack pişti 20\n• Points for aces, jacks, two of clubs, ten of diamonds and most cards\n• Detailed score table after each round\n• Optional highlight of cards that can take the pile\n• Unfinished games are saved automatically\n• Win rate, pişti count and best round statistics\n• Turkish and English\n\nNo account, no personal data collected, no internet required.\n\nThe app icon and promotional images were created with AI."
+  }
  }
 }
