@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.kiraartis",
+  "appName": "Kira Artış Hesaplama",
+  "webDir": "dist",
+  "backgroundColor": "#0369a1",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#0369a1", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#0369a1" }
+  }
+}

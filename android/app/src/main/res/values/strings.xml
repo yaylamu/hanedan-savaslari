@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kira Artış Hesaplama</string>
+    <string name="title_activity_main">Kira Artış Hesaplama</string>
+    <string name="package_name">com.myayla.kiraartis</string>
+    <string name="custom_url_scheme">com.myayla.kiraartis</string>
+</resources>
