@@ -1,7 +1,9 @@
 // Oyun motoru: sahne, oyuncu (motor / yaya), fizik, kamera, gün-gece, efektler.
 import * as THREE from 'three';
+import { Person } from './avatar.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { World, HALF, blockCenter, SPECIAL } from './world.js';
-import { Human, Bike, BIKES } from './models.js';
+import { Bike, BIKES } from './models.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -19,8 +21,10 @@ export class Game {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.05;
     this.scene = new THREE.Scene();
+    // ortam yansıması (metalik boya, krom, cam)
+    { const pm = new THREE.PMREMGenerator(this.renderer); this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; this.scene.environmentIntensity = 0.55; pm.dispose(); }
     this.scene.fog = new THREE.Fog(0xd9c7a8, 60, opts.quality === 'low' ? 140 : 220);
-    this.camera = new THREE.PerspectiveCamera(62, 1, 0.1, 900);
+    this.camera = new THREE.PerspectiveCamera(62, 1, 0.25, 900);
     this.camMode = 'tp';
     // ışıklar
     this.hemi = new THREE.HemisphereLight(0xfff2dd, 0x5a5040, 1.1); this.scene.add(this.hemi);
@@ -36,12 +40,12 @@ export class Game {
     this.sky.position.y = 240; this.scene.add(this.sky);
     this.stars = this.makeStars(); this.scene.add(this.stars);
 
-    this.world = new World(this.scene, tex, { shadows: !!opts.shadows, lang: opts.lang });
+    this.world = new World(this.scene, tex, { shadows: !!opts.shadows, lang: opts.lang, aniso: Math.min(8, this.renderer.capabilities.getMaxAnisotropy()) });
     this.effects = new Effects(this.scene);
 
     // oyuncu
     this.p = { mode: 'foot', x: 0, z: 0, h: 0, v: 0, moveDir: 0, lean: 0, pitch: 0, pitchVel: 0, steer: 0, crash: 0, hp: 100, stun: 0, carry: null, seated: null };
-    this.human = new Human({ shirt: 0x1e88e5, jacket: 0x111827, pants: 0x1f2937, hair: 0x1b1b1b, mustache: true, chain: true, shoes: 0xf5f5f5, skin: 0xe0ac69 });
+    this.human = new Person('player');
     this.scene.add(this.human.root);
     this.bike = null; this.bikeState = { x: 0, z: 0, h: 0, fuel: 10, hp: 100, seized: false };
     this.input = { sx: 0, sy: 0, gas: 0, brake: 0, wheelie: false, drift: false };
@@ -142,14 +146,15 @@ export class Game {
       // sürücü motorun pitch/lean grubuna bağlı gibi hesaplanır
       const sp = this.bike.seatPos;
       const m = new THREE.Matrix4(); this.bike.body.updateWorldMatrix(true, false);
-      const wp = sp.clone().add(new THREE.Vector3(0, -0.93, 0)).applyMatrix4(this.bike.body.matrixWorld);
+      const wp = sp.clone().add(new THREE.Vector3(0, -(this.human.seatDrop ?? 0.93), this.human.seatBack ?? 0)).applyMatrix4(this.bike.body.matrixWorld);
       H.position.copy(wp);
       H.rotation.set(0, 0, 0);
       H.quaternion.copy(this.bike.body.getWorldQuaternion(new THREE.Quaternion()));
       this.human.update(dt, 0);
     } else {
       H.quaternion.identity();
-      H.position.set(p.x, (this.world.isRoad(p.x, p.z) ? 0 : 0.18) + (p.mode === 'crash' ? p.flyY : 0), p.z);
+      const gy = this.world.isRoad(p.x, p.z) ? 0 : 0.18; this.footY = this.footY == null ? gy : this.footY + (gy - this.footY) * (1 - Math.exp(-14 * dt));
+      H.position.set(p.x, this.footY + (p.mode === 'crash' ? p.flyY : 0), p.z);
       H.rotation.set(0, p.h, 0);
       if (p.seated) { H.position.set(p.seated.x, 0.18, p.seated.z); H.rotation.y = p.seated.ry; }
       this.human.update(dt, p.mode === 'foot' ? Math.abs(p.v) : 0);
@@ -183,7 +188,7 @@ export class Game {
     const turnK = clamp(sp / 5, 0, 1) * (1 - 0.4 * clamp(sp / s.max, 0, 1)) * (drifting ? 1.75 : 1);
     p.h -= p.steer * s.turn * turnK * dt * Math.sign(p.v || 1) * (p.pitch > 0.3 ? 0.4 : 1);
     // kayma: hareket yönü burun yönüne yaklaşır
-    const gripRate = drifting ? 1.4 : (I.brake && sp > 10 ? 3 : 9) * s.grip;
+    const gripRate = drifting ? 1.5 : (I.brake && sp > 10 ? 7 : 15) * s.grip;
     p.moveDir += angDiff(p.h, p.moveDir) * (1 - Math.exp(-gripRate * dt));
     const slip = angDiff(p.h, p.moveDir);
     if (drifting) p.v -= sp * 0.08 * dt;
@@ -268,27 +273,40 @@ export class Game {
     }
     cam.up.set(0, 1, 0);
     const sp = Math.abs(p.v);
-    const yaw = (onBike ? p.h - (p.v < -0.5 ? Math.PI : 0) : (this.camYaw ?? p.h)) + (this.camOrbit || 0);
-    if (!onBike) {
-      // yürürken kamera yavaşça arkaya döner
-      if (sp > 0.5) this.camYaw = (this.camYaw ?? p.h) + angDiff(p.h, this.camYaw ?? p.h) * (1 - Math.exp(-1.6 * dt));
-      else this.camYaw = this.camYaw ?? p.h;
-    } else this.camYaw = p.h;
-    const dist = onBike ? 5.2 + sp * 0.09 : 4.6, hgt = onBike ? 2.3 + sp * 0.03 : 2.4;
-    const px = p.mode === 'crash' ? p.x : p.x, pz = p.z;
-    desired = new THREE.Vector3(px - Math.sin(yaw) * dist, hgt + 0.2, pz - Math.cos(yaw) * dist);
-    // kamera duvar içine girmesin
-    for (let k = 0; k < 6; k++) {
-      const inside = this.world.near(desired.x, desired.z).some(b => desired.x > b.minX - 0.3 && desired.x < b.maxX + 0.3 && desired.z > b.minZ - 0.3 && desired.z < b.maxZ + 0.3 && b.h > desired.y - 0.5);
-      if (!inside) break;
-      desired.lerp(new THREE.Vector3(px, hgt + 0.6, pz), 0.28);
+    // hedef yön: motorda burun yönü (geri giderken ters), yürürken yavaşça arkaya
+    const want = onBike ? p.h - (p.v < -0.5 ? Math.PI : 0) : (sp > 0.5 ? p.h : (this.camYaw ?? p.h));
+    if (this.camYawS == null) this.camYawS = want;
+    this.camYawS += angDiff(want, this.camYawS) * (1 - Math.exp(-(onBike ? 4.5 : 1.8) * dt));
+    this.camYaw = onBike ? p.h : this.camYawS;
+    const yaw = this.camYawS + (this.camOrbit || 0);
+    // izlenen nokta: karakterin yumuşatılmış konumu (kaldırım basamağında zıplamaz)
+    const H = this.human.root.position;
+    if (!this.camFocus) this.camFocus = new THREE.Vector3(p.x, 0, p.z);
+    this.camFocus.x = p.x; this.camFocus.z = p.z; this.camFocus.y += ((onBike ? 0 : (this.footY || 0)) - this.camFocus.y) * (1 - Math.exp(-6 * dt));
+    const fx = this.camFocus.x, fz = this.camFocus.z, fy = this.camFocus.y;
+    const distWant = onBike ? 5.2 + sp * 0.07 : 4.4, hgt = onBike ? 2.25 + sp * 0.025 : 2.2;
+    // duvar: kameradan karaktere doğru engel varsa mesafeyi kısalt (hızlı kısal, yavaş uzan)
+    let dmax = distWant;
+    for (let k = 1; k <= 10; k++) {
+      const d = distWant * k / 10, x = fx - Math.sin(yaw) * d, z = fz - Math.cos(yaw) * d;
+      if (this.world.near(x, z).some(b => x > b.minX - 0.35 && x < b.maxX + 0.35 && z > b.minZ - 0.35 && z < b.maxZ + 0.35 && b.h > hgt - 0.3)) { dmax = Math.max(1.6, d - distWant / 10); break; }
     }
-    target = new THREE.Vector3(px + Math.sin(yaw) * (onBike ? 3 : 0.5), 1.25, pz + Math.cos(yaw) * (onBike ? 3 : 0.5));
-    const k = 1 - Math.exp(-(onBike ? 7 : 5) * dt);
-    this.camPos.lerp(desired, k); this.camLook.lerp(target, 1 - Math.exp(-10 * dt));
+    if (this.camDist == null) this.camDist = dmax;
+    this.camDist += (dmax - this.camDist) * (1 - Math.exp(-(dmax < this.camDist ? 14 : 2.5) * dt));
+    const d = this.camDist, lift = (distWant - d) * 0.25;
+    desired = new THREE.Vector3(fx - Math.sin(yaw) * d, fy + hgt + lift, fz - Math.cos(yaw) * d);
+    target = new THREE.Vector3(fx + Math.sin(yaw) * (onBike ? 2.6 : 0.4), fy + 1.3, fz + Math.cos(yaw) * (onBike ? 2.6 : 0.4));
+    this.camPos.lerp(desired, 1 - Math.exp(-(onBike ? 9 : 7) * dt));
+    this.camLook.lerp(target, 1 - Math.exp(-12 * dt));
     cam.position.copy(this.camPos); cam.lookAt(this.camLook);
-    const fov = 62 + (onBike ? sp * 0.35 : 0); cam.fov = lerp(cam.fov, fov, 0.08); cam.updateProjectionMatrix();
-    if (this.shake > 0) { cam.position.x += (Math.random() - 0.5) * this.shake; cam.position.y += (Math.random() - 0.5) * this.shake; this.shake *= 0.9; }
+    const fov = 62 + (onBike ? Math.min(sp, 35) * 0.3 : 0);
+    cam.fov += (fov - cam.fov) * (1 - Math.exp(-3 * dt)); cam.updateProjectionMatrix();
+    // sarsıntı: düzgün gürültü, zamanla söner
+    if (this.shake > 0.002) {
+      const t = performance.now() / 25;
+      cam.position.x += Math.sin(t * 1.7) * this.shake * 0.5; cam.position.y += Math.sin(t * 2.3 + 1) * this.shake * 0.5;
+      this.shake *= Math.exp(-8 * dt);
+    } else this.shake = 0;
   }
 
   // 0..1 (0 = gece yarısı)

@@ -1,7 +1,8 @@
 // NPC'ler: trafik, yayalar, çeteler, zabıta/polis, ortam güvercinleri; kavga sistemi.
 import * as THREE from 'three';
+import { Person } from './avatar.js';
 import { N, B, R, HALF, roadLine, blockCenter, GANGS, SPECIAL } from './world.js';
-import { Human, makeCar, makePigeon } from './models.js';
+import { makeCar, makePigeon } from './models.js';
 import { clamp, angDiff } from './game.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -111,7 +112,7 @@ export class NPCs {
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) blocks.push([i, j]);
     for (let k = 0; k < n; k++) {
       const [bi, bj] = pick(blocks);
-      const h = new Human(this.pedLook()); this.scene.add(h.root);
+      const h = new Person(Math.random() < 0.42 ? 'pedF' : 'pedM'); this.scene.add(h.root);
       const pd = { h, bi, bj, s: Math.random() * 4, dir: Math.random() < 0.5 ? 1 : -1, sp: rnd(1.1, 1.6), pause: 0, state: 'walk', hp: 30, down: 0, asked: 0, flee: 0, x: 0, z: 0, ang: 0 };
       this.pedPos(pd); this.peds.push(pd);
     }
@@ -245,7 +246,7 @@ export class NPCs {
       const hx = blockCenter(z.x1) - B / 2 + 2.2, hz = blockCenter(z.z1) - B / 2 + 2.2;
       for (let k = 0; k < 3; k++) {
         const look = gg.id === 'karga' ? { shirt: 0x111111, jacket: 0x1a1a1a, pants: 0x222222, cap: k === 0 ? 0x111111 : null, chain: true } : { shirt: 0xf5f5f5, jacket: k === 0 ? 0x8d6e63 : null, pants: 0x5d4037, cap: 0x795548, mustache: true };
-        const h = new Human(look); this.scene.add(h.root);
+        const h = new Person(gg.id); h.angry = true; this.scene.add(h.root);
         const m = { h, gang: gg.id, home: { x: hx + [0, 2.2, 0.4][k], z: hz + [0, 0.5, 2.2][k] }, x: 0, z: 0, ang: 0, hp: 45, state: 'idle', down: 0, atk: 1, boss: k === 0 };
         m.x = m.home.x; m.z = m.home.z;
         this.gang.push(m);
@@ -290,7 +291,7 @@ export class NPCs {
   clearWanted() { this.wanted = 0; this.cops.forEach(c => { this.scene.remove(c.h.root); }); this.cops = []; if (this.copCar) { this.scene.remove(this.copCar.m); this.copCar = null; } }
   spawnCop() {
     const p = this.g.p, a = Math.random() * Math.PI * 2;
-    const h = new Human({ shirt: 0x1a237e, pants: 0x1a237e, jacket: 0x283593, cap: 0x0d1442, mustache: Math.random() < 0.5 });
+    const h = new Person('police');
     const c = { h, x: p.x + Math.cos(a) * 28, z: p.z + Math.sin(a) * 28, ang: 0, hp: 40, down: 0 };
     const col = this.world.collide(c.x, c.z, 0.5); c.x += col.px; c.z += col.pz;
     this.scene.add(h.root); this.cops.push(c);

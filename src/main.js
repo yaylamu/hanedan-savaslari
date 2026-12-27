@@ -1,6 +1,7 @@
 // Mahalle Motorcusu — açık dünya mahalle motor simülatörü
 import './style.css';
 import * as THREE from 'three';
+import { Person, preloadPeople } from './avatar.js';
 import { Game, DAY_LEN, clamp } from './game.js';
 import { NPCs } from './npc.js';
 import { BIKES } from './models.js';
@@ -43,6 +44,7 @@ let passenger = null; // taksi yolcusu modeli
 let dialogOpen = false;
 
 /* ---------------- Doku yükleme ---------------- */
+const FACADE_FILES = ['f0.jpg', 'f1.jpg', 'f2.jpg', 'f3.jpg', 'f4.jpg', 'f5.jpg', 'f6.jpg', 'f7.jpg'];
 function loadTex(url) { return new Promise(res => new THREE.TextureLoader().load(url, res, undefined, () => res(new THREE.Texture()))); }
 
 async function boot() {
@@ -52,9 +54,11 @@ async function boot() {
   audio.sound = S.settings.sound; haptic.on = S.settings.vib;
   await nativeSetup();
   const q = S.settings.quality === 'auto' ? autoQuality() : S.settings.quality;
-  const [asphalt, sidewalk, sky, ...facades] = await Promise.all(['tex/asphalt.jpg', 'tex/sidewalk.jpg', 'tex/sky.jpg', ...[0, 1, 2, 3, 4, 5].map(i => `tex/f${i}.jpg`)].map(loadTex));
+  await preloadPeople(f => { const b = document.querySelector('#splash .bar i'); if (b) b.style.width = Math.round(10 + f * 80) + '%'; });
+  const [asphalt, sidewalk, sky, plaza, grass, dirt, ...facades] = await Promise.all(['tex/asphalt.jpg', 'tex/sidewalk.jpg', 'tex/sky.jpg', 'tex/plaza.jpg', 'tex/grass.jpg', 'tex/dirt.jpg', ...FACADE_FILES.map(f => `tex/${f}`)].map(loadTex));
   const canvas = el('canvas', 'gl'); document.body.prepend(canvas);
-  G = new Game(canvas, { asphalt, sidewalk, sky, facades }, { shadows: q !== 'low', quality: q, lang: getLang() });
+  const facadeWin = await fetch('tex/facades.json').then(r => r.json()).catch(() => null);
+  G = new Game(canvas, { asphalt, sidewalk, sky, plaza, grass, dirt, facades, facadeWin }, { shadows: q !== 'low', quality: q, lang: getLang() });
   npc = new NPCs(G); npc.rep = { ...S.rep };
   addresses = makeAddresses();
   G.time = S.time;
@@ -77,7 +81,7 @@ async function boot() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); engine(false); } });
   setInterval(save, 15000);
   $('#splash')?.remove();
-  window.__mm = { G, npc, S: () => S, setS: o => Object.assign(S, o), press, dialog, closeTop, openMenu, startJob, taxiTalk, offerKoli, coopMenu, estateTalk, sleep, garageMenu, get job() { return job; } };
+  window.__mm = { G, npc, applyBike, BIKES, S: () => S, setS: o => Object.assign(S, o), press, dialog, closeTop, openMenu, startJob, taxiTalk, offerKoli, coopMenu, estateTalk, sleep, garageMenu, get job() { return job; } };
   last = performance.now(); requestAnimationFrame(loop);
   if (S.tut === 0) setTimeout(intro, 600);
 }
@@ -177,7 +181,7 @@ function buildUI() {
       <div class="stars" id="hStars"></div>
       <button class="menuBtn" id="bMenu">☰</button>
     </div>
-    <div class="speedo" id="hSpeed"><b>0</b><small>km/s</small><div class="fuel"><i></i><span>⛽</span></div><div class="bhp"><i></i><span>🔧</span></div></div>
+    <div class="speedo" id="hSpeed"><b>0</b><small>${tx('km/sa', 'km/h')}</small><div class="fuel"><i></i><span>⛽</span></div><div class="bhp"><i></i><span>🔧</span></div></div>
     <div class="wbar" id="hWheelie"><i></i><em></em></div>
     <div class="popup" id="hPopup"></div>
     <div class="ctx" id="hCtx"></div>
@@ -338,7 +342,7 @@ function advanceTime(dt) {
 function portrait(id) { const c = CHARS[id]; return c ? `portraits/${c.img}.jpg` : null; }
 function dialog(who, text, options = [], onClose) {
   closeDialog();
-  dialogOpen = true;
+  dialogOpen = true; document.body.classList.add('dlg-open');
   const d = el('div', 'dlg');
   const c = CHARS[who];
   d.innerHTML = `<div class="dbox">${c ? `<img class="pic" src="${portrait(who)}" alt="">` : ''}<div class="dtxt">${c ? `<h3>${nm(c)}</h3>` : ''}<p>${text}</p><div class="dopts"></div></div></div>`;
@@ -351,7 +355,7 @@ function dialog(who, text, options = [], onClose) {
   });
   document.body.appendChild(d); UI.dlg = d;
 }
-function closeDialog() { if (UI.dlg) { UI.dlg.remove(); UI.dlg = null; } dialogOpen = false; }
+function closeDialog() { document.body.classList.remove('dlg-open'); if (UI.dlg) { UI.dlg.remove(); UI.dlg = null; } dialogOpen = false; }
 function say(who, text, ms = 2600) {
   const s = el('div', 'bubble', (who && CHARS[who] ? `<b>${nm(CHARS[who])}:</b> ` : '') + text);
   document.body.appendChild(s); setTimeout(() => s.classList.add('out'), ms); setTimeout(() => s.remove(), ms + 400);
@@ -515,10 +519,9 @@ function taxiTalk() {
   dialog('taksi', tx(`Motor-taksi işi mi? Durakta yolcu bekliyor, ${a.street} No:${a.no} gidecek. ${money(pay)} + bahşiş. Yavaş sür, yolcuyu korkutma!`, `Moto-taxi work? A passenger at the stand needs to go to ${a.street} No:${a.no}. ${money(pay)} + tip. Drive gently!`),
     [{ t: tx('Kabul', 'Deal'), cls: 'good', fn: () => startJob({ kind: 'taxi', stage: 'pick', pickup: { x: st.x, z: st.z }, target: { x: a.x, z: a.z, name: `${a.street} No:${a.no}` }, pay, timeLeft: Math.round(dist / 7 + 30), label: tx(`Yolcu → ${a.street} No:${a.no}`, `Passenger → ${a.street} No:${a.no}`) }) }, { t: tx('Sonra', 'Later') }]);
 }
-import { Human } from './models.js';
 function addPassenger() {
   removePassenger();
-  const h = new Human({ shirt: [0xad1457, 0x00838f, 0x6d4c41, 0x283593][(Math.random() * 4) | 0], pants: 0x263238 });
+  const h = new Person('passenger');
   h.pose = 'ride'; G.scene.add(h.root); passenger = h;
 }
 function removePassenger() { if (passenger) { G.scene.remove(passenger.root); passenger = null; } }
@@ -608,7 +611,7 @@ function dealerMenu() {
     const dl = body.querySelector('#dl');
     BIKES.forEach(def => {
       const idx = S.bikes.findIndex(b => b.id === def.id), owned = idx >= 0, active = owned && idx === S.active;
-      const r = el('div', 'li bikeli', `<span><b>${nm(def)}</b><small>${tx('Hız', 'Speed')} ${Math.round(def.max * 3.6)} km/s · ${tx('Depo', 'Tank')} ${def.tank}L</small></span>`);
+      const r = el('div', 'li bikeli', `<span><b>${nm(def)}</b><small>${tx('Hız', 'Speed')} ${Math.round(def.max * 3.6)} ${tx('km/sa', 'km/h')} · ${tx('Depo', 'Tank')} ${def.tank}L</small></span>`);
       const btn = el('button', 'btn sm' + (active ? ' on' : ''), active ? tx('Kullanılıyor', 'In use') : owned ? tx('Seç', 'Select') : money(def.price));
       btn.disabled = active;
       btn.onclick = () => {
@@ -844,13 +847,15 @@ function updateHud(force) {
 }
 
 /* ---------------- Döngü ---------------- */
-let last = 0, needT = 0; const perf = { n: 0, sum: 0 };
+let last = 0, dtS = 0, needT = 0; const perf = { n: 0, sum: 0 };
 function loop(now) {
   requestAnimationFrame(loop);
   try { frame(now); } catch (e) { console.error(e); }
 }
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  // kare süresi dalgalanmasını yumuşat (titreme olmasın)
+  const raw = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+  dtS = dtS ? dtS + (raw - dtS) * 0.25 : raw; const dt = dtS;
   readInput();
   const before = G.time;
   if (!G.paused) {
@@ -869,7 +874,7 @@ function frame(now) {
     // yolcu
     if (passenger && G.bike) {
       const b = G.bike; b.body.updateWorldMatrix(true, false);
-      const wp = b.seatPos.clone().add(new THREE.Vector3(0, 0.05 - 0.95, -0.45)).applyMatrix4(b.body.matrixWorld);
+      const wp = b.seatPos.clone().add(new THREE.Vector3(0, 0.04 - (passenger.seatDrop ?? 0.95), -0.42)).applyMatrix4(b.body.matrixWorld);
       passenger.root.position.copy(wp);
       passenger.root.quaternion.copy(b.body.getWorldQuaternion(new THREE.Quaternion())); passenger.update(dt, 0);
       passenger.root.visible = G.p.mode === 'bike';

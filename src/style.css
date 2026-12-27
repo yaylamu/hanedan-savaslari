@@ -149,3 +149,11 @@ canvas.gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block
   .pic { width: 84px; height: 84px; } .dtxt p { font-size: 14px; } #mini { width: 110px; height: 110px; } .menuBtn { right: 120px; }
   .ctx { bottom: calc(var(--sb) + 170px); }
 }
+
+/* Diyalog açıkken kontroller kutunun altında kalmasın */
+body.dlg-open .ctl { opacity: 0; pointer-events: none; transition: opacity .2s; }
+body.dlg-open .ctl > * { pointer-events: none; }
+.ctl { transition: opacity .2s; }
+.b.wheelie, .b.drift { letter-spacing: -.2px; padding: 0 4px; }
+.speedo small { font-size: 12px; }
+@media (max-height: 360px) { .pic { width: 80px; height: 80px; } .dtxt p { font-size: 14px; } }

@@ -1,0 +1,2137 @@
+{
+  "note": "Rocketbox animation clips converted for the rocketbox-threejs avatars; see docs/phase3.md",
+  "copyright": "Copyright (c) 2020 Microsoft. Microsoft Rocketbox, MIT License",
+  "license": "MIT (see LICENSE-ROCKETBOX.md)",
+  "fps": 30,
+  "sourceBytes": 111623600,
+  "skeletons": {
+    "female": {
+      "file": "rocketbox-anims-female.glb",
+      "bytes": 1194024,
+      "gzipBytes": 769264,
+      "rig": "Female_Adult_01",
+      "restPelvisHeight": 0.9233,
+      "legLength": 0.8344
+    },
+    "male": {
+      "file": "rocketbox-anims-male.glb",
+      "bytes": 1325572,
+      "gzipBytes": 878944,
+      "rig": "Male_Adult_01",
+      "restPelvisHeight": 0.8952,
+      "legLength": 0.8023
+    }
+  },
+  "clips": [
+    {
+      "name": "idle",
+      "category": "idle",
+      "loop": true,
+      "source": {
+        "female": "f_idle_neutral_01",
+        "male": "m_idle_neutral_01"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 15.5333,
+        "male": 11.6667
+      },
+      "speed": null,
+      "bytes": {
+        "female": 56116,
+        "male": 48568
+      },
+      "tracks": {
+        "female": {
+          "rotation": 56,
+          "translation": 1,
+          "face": 4
+        },
+        "male": {
+          "rotation": 55,
+          "translation": 1,
+          "face": 3
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.053,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.007,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9184,
+          "max": 0.9202
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.8941,
+          "max": 0.8968
+        }
+      }
+    },
+    {
+      "name": "look",
+      "category": "idle",
+      "loop": true,
+      "source": {
+        "female": "f_idle_look_around_01",
+        "male": "m_idle_look_around_01"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 4.4667,
+        "male": 4.6333
+      },
+      "speed": null,
+      "bytes": {
+        "female": 31376,
+        "male": 30896
+      },
+      "tracks": {
+        "female": {
+          "rotation": 56,
+          "translation": 1,
+          "face": 4
+        },
+        "male": {
+          "rotation": 57,
+          "translation": 1,
+          "face": 5
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.06,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.968,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9192,
+          "max": 0.92
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.8916,
+          "max": 0.8959
+        }
+      }
+    },
+    {
+      "name": "wait",
+      "category": "idle",
+      "loop": true,
+      "source": {
+        "female": "f_idle_waiting_01",
+        "male": "m_idle_waiting_01"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 47.5,
+        "male": 47
+      },
+      "speed": null,
+      "bytes": {
+        "female": 181240,
+        "male": 176672
+      },
+      "tracks": {
+        "female": {
+          "rotation": 57,
+          "translation": 1,
+          "face": 5
+        },
+        "male": {
+          "rotation": 58,
+          "translation": 1,
+          "face": 6
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.03,
+          "packed": 0
+        },
+        "male": {
+          "source": 0,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9072,
+          "max": 0.9289
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.8891,
+          "max": 0.8979
+        }
+      }
+    },
+    {
+      "name": "angry",
+      "category": "idle",
+      "loop": true,
+      "source": {
+        "female": "f_idle_angry_01",
+        "male": "m_idle_angry_01"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 23.8333,
+        "male": 28.3333
+      },
+      "speed": null,
+      "bytes": {
+        "female": 106548,
+        "male": 131400
+      },
+      "tracks": {
+        "female": {
+          "rotation": 57,
+          "translation": 1,
+          "face": 5
+        },
+        "male": {
+          "rotation": 58,
+          "translation": 1,
+          "face": 6
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.068,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.001,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9015,
+          "max": 0.9306
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.8912,
+          "max": 0.8967
+        }
+      }
+    },
+    {
+      "name": "walk",
+      "category": "walk",
+      "loop": true,
+      "source": {
+        "female": "f_walk_neutral_01",
+        "male": "m_walk_neutral_01"
+      },
+      "rootMotion": {
+        "female": "xy",
+        "male": "xy"
+      },
+      "duration": {
+        "female": 1.2,
+        "male": 1.2
+      },
+      "speed": {
+        "female": 1.214,
+        "male": 1.012
+      },
+      "bytes": {
+        "female": 17028,
+        "male": 16208
+      },
+      "tracks": {
+        "female": {
+          "rotation": 54,
+          "translation": 1,
+          "face": 2
+        },
+        "male": {
+          "rotation": 52,
+          "translation": 1,
+          "face": 0
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 1.375,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.866,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9167,
+              0
+            ],
+            "yaw": -0.0759
+          },
+          "end": {
+            "position": [
+              0,
+              0.9167,
+              1.4565
+            ],
+            "yaw": -0.0759
+          }
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8979,
+              0
+            ],
+            "yaw": 0.0465
+          },
+          "end": {
+            "position": [
+              0,
+              0.8979,
+              1.214
+            ],
+            "yaw": 0.0465
+          }
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9167,
+            0
+          ],
+          "end": [
+            0,
+            0.9167,
+            1.4565
+          ],
+          "min": 0.8695,
+          "max": 0.9212
+        },
+        "male": {
+          "start": [
+            0,
+            0.8979,
+            0
+          ],
+          "end": [
+            0,
+            0.8979,
+            1.214
+          ],
+          "min": 0.8643,
+          "max": 0.8979
+        }
+      }
+    },
+    {
+      "name": "walk_fast",
+      "category": "walk",
+      "loop": true,
+      "source": {
+        "female": "f_walk_fast_01",
+        "male": "m_walk_fast_01"
+      },
+      "rootMotion": {
+        "female": "xy",
+        "male": "xy"
+      },
+      "duration": {
+        "female": 1.0333,
+        "male": 1.0667
+      },
+      "speed": {
+        "female": 1.531,
+        "male": 1.495
+      },
+      "bytes": {
+        "female": 16420,
+        "male": 16520
+      },
+      "tracks": {
+        "female": {
+          "rotation": 54,
+          "translation": 1,
+          "face": 2
+        },
+        "male": {
+          "rotation": 54,
+          "translation": 1,
+          "face": 2
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0,
+          "packed": 0
+        },
+        "male": {
+          "source": 0,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9188,
+              0
+            ],
+            "yaw": -0.0138
+          },
+          "end": {
+            "position": [
+              0,
+              0.9188,
+              1.5815
+            ],
+            "yaw": -0.0138
+          }
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8893,
+              0
+            ],
+            "yaw": 0.0407
+          },
+          "end": {
+            "position": [
+              0,
+              0.8893,
+              1.5951
+            ],
+            "yaw": 0.0407
+          }
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9188,
+            0
+          ],
+          "end": [
+            0,
+            0.9188,
+            1.5815
+          ],
+          "min": 0.8779,
+          "max": 0.9222
+        },
+        "male": {
+          "start": [
+            0,
+            0.8893,
+            0
+          ],
+          "end": [
+            0,
+            0.8893,
+            1.5951
+          ],
+          "min": 0.8509,
+          "max": 0.8958
+        }
+      }
+    },
+    {
+      "name": "walk_cool",
+      "category": "walk",
+      "loop": true,
+      "source": {
+        "female": "f_walk_cool_01",
+        "male": "m_walk_cool_01"
+      },
+      "rootMotion": {
+        "female": "xy",
+        "male": "xy"
+      },
+      "duration": {
+        "female": 1.3333,
+        "male": 1.2667
+      },
+      "speed": {
+        "female": 0.88,
+        "male": 1.048
+      },
+      "bytes": {
+        "female": 16696,
+        "male": 17192
+      },
+      "tracks": {
+        "female": {
+          "rotation": 52,
+          "translation": 1,
+          "face": 0
+        },
+        "male": {
+          "rotation": 54,
+          "translation": 1,
+          "face": 2
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.001,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.338,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9148,
+              0
+            ],
+            "yaw": -0.0654
+          },
+          "end": {
+            "position": [
+              0,
+              0.9148,
+              1.1729
+            ],
+            "yaw": -0.0654
+          }
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8931,
+              0
+            ],
+            "yaw": 0.0672
+          },
+          "end": {
+            "position": [
+              0,
+              0.8931,
+              1.3275
+            ],
+            "yaw": 0.0672
+          }
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9148,
+            0
+          ],
+          "end": [
+            0,
+            0.9148,
+            1.1729
+          ],
+          "min": 0.8835,
+          "max": 0.9148
+        },
+        "male": {
+          "start": [
+            0,
+            0.8931,
+            0
+          ],
+          "end": [
+            0,
+            0.8931,
+            1.3275
+          ],
+          "min": 0.8605,
+          "max": 0.8941
+        }
+      }
+    },
+    {
+      "name": "walk_hurt",
+      "category": "walk",
+      "loop": true,
+      "source": {
+        "female": "f_walk_bruised",
+        "male": "m_walk_bruised"
+      },
+      "rootMotion": {
+        "female": "xy",
+        "male": "xy"
+      },
+      "duration": {
+        "female": 1.0333,
+        "male": 2.5333
+      },
+      "speed": {
+        "female": 1.305,
+        "male": 0.713
+      },
+      "bytes": {
+        "female": 17760,
+        "male": 20288
+      },
+      "tracks": {
+        "female": {
+          "rotation": 52,
+          "translation": 1,
+          "face": 0
+        },
+        "male": {
+          "rotation": 53,
+          "translation": 1,
+          "face": 1
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.001,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.04,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9239,
+              0
+            ],
+            "yaw": 0.1352
+          },
+          "end": {
+            "position": [
+              0,
+              0.9239,
+              1.3482
+            ],
+            "yaw": 0.1352
+          }
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": -0.0039
+          },
+          "end": {
+            "position": [
+              0,
+              0.8952,
+              1.8063
+            ],
+            "yaw": -0.0039
+          }
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9239,
+            0
+          ],
+          "end": [
+            0,
+            0.9239,
+            1.3482
+          ],
+          "min": 0.8779,
+          "max": 0.9381
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            1.8063
+          ],
+          "min": 0.8517,
+          "max": 0.8965
+        }
+      }
+    },
+    {
+      "name": "run",
+      "category": "walk",
+      "loop": true,
+      "source": {
+        "female": "f_run_neutral",
+        "male": "m_run_neutral"
+      },
+      "rootMotion": {
+        "female": "xy",
+        "male": "xy"
+      },
+      "duration": {
+        "female": 0.8333,
+        "male": 0.7667
+      },
+      "speed": {
+        "female": 3.157,
+        "male": 3.075
+      },
+      "bytes": {
+        "female": 16568,
+        "male": 16172
+      },
+      "tracks": {
+        "female": {
+          "rotation": 55,
+          "translation": 1,
+          "face": 3
+        },
+        "male": {
+          "rotation": 55,
+          "translation": 1,
+          "face": 3
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.04,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.02,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.8632,
+              0
+            ],
+            "yaw": -0.1394
+          },
+          "end": {
+            "position": [
+              0,
+              0.8632,
+              2.631
+            ],
+            "yaw": -0.1394
+          }
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8719,
+              0
+            ],
+            "yaw": -0.0467
+          },
+          "end": {
+            "position": [
+              0,
+              0.8719,
+              2.3573
+            ],
+            "yaw": -0.0467
+          }
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.8632,
+            0
+          ],
+          "end": [
+            0,
+            0.8632,
+            2.631
+          ],
+          "min": 0.8413,
+          "max": 0.9184
+        },
+        "male": {
+          "start": [
+            0,
+            0.8719,
+            0
+          ],
+          "end": [
+            0,
+            0.8719,
+            2.3573
+          ],
+          "min": 0.8605,
+          "max": 0.9299
+        }
+      }
+    },
+    {
+      "name": "sprint",
+      "category": "walk",
+      "loop": true,
+      "source": {
+        "female": "f_run_fast_01",
+        "male": "m_run_fast_01"
+      },
+      "rootMotion": {
+        "female": "xy",
+        "male": "xy"
+      },
+      "duration": {
+        "female": 0.7,
+        "male": 0.6
+      },
+      "speed": {
+        "female": 5.379,
+        "male": 5.84
+      },
+      "bytes": {
+        "female": 15152,
+        "male": 16336
+      },
+      "tracks": {
+        "female": {
+          "rotation": 52,
+          "translation": 1,
+          "face": 0
+        },
+        "male": {
+          "rotation": 53,
+          "translation": 1,
+          "face": 1
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.02,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.8693,
+              0
+            ],
+            "yaw": -0.1092
+          },
+          "end": {
+            "position": [
+              0,
+              0.8693,
+              3.7651
+            ],
+            "yaw": -0.1092
+          }
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.7664,
+              0
+            ],
+            "yaw": 0.2222
+          },
+          "end": {
+            "position": [
+              0,
+              0.7664,
+              3.5037
+            ],
+            "yaw": 0.2222
+          }
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.8693,
+            0
+          ],
+          "end": [
+            0,
+            0.8693,
+            3.7651
+          ],
+          "min": 0.8576,
+          "max": 0.9362
+        },
+        "male": {
+          "start": [
+            0,
+            0.7664,
+            0
+          ],
+          "end": [
+            0,
+            0.7664,
+            3.5037
+          ],
+          "min": 0.7664,
+          "max": 0.8382
+        }
+      }
+    },
+    {
+      "name": "run_hurt",
+      "category": "walk",
+      "loop": true,
+      "source": {
+        "female": "f_run_injured",
+        "male": "m_run_injured"
+      },
+      "rootMotion": {
+        "female": "xy",
+        "male": "xy"
+      },
+      "duration": {
+        "female": 0.7667,
+        "male": 0.6667
+      },
+      "speed": {
+        "female": 2.66,
+        "male": 3.452
+      },
+      "bytes": {
+        "female": 16076,
+        "male": 14824
+      },
+      "tracks": {
+        "female": {
+          "rotation": 55,
+          "translation": 1,
+          "face": 3
+        },
+        "male": {
+          "rotation": 52,
+          "translation": 1,
+          "face": 0
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.001,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.8976,
+              0
+            ],
+            "yaw": 0.0207
+          },
+          "end": {
+            "position": [
+              0,
+              0.8976,
+              2.0398
+            ],
+            "yaw": 0.0207
+          }
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.7989,
+              0
+            ],
+            "yaw": 0.2209
+          },
+          "end": {
+            "position": [
+              0,
+              0.7989,
+              2.3013
+            ],
+            "yaw": 0.2209
+          }
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.8976,
+            0
+          ],
+          "end": [
+            0,
+            0.8976,
+            2.0398
+          ],
+          "min": 0.8259,
+          "max": 0.9593
+        },
+        "male": {
+          "start": [
+            0,
+            0.7989,
+            0
+          ],
+          "end": [
+            0,
+            0.7989,
+            2.3013
+          ],
+          "min": 0.7891,
+          "max": 0.8351
+        }
+      }
+    },
+    {
+      "name": "sit",
+      "category": "sit",
+      "loop": true,
+      "source": {
+        "female": "f_sit_chair_idle_neutral_01",
+        "male": "m_sit_chair_idle_neutral_01"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 33.2333,
+        "male": 36.1
+      },
+      "speed": null,
+      "bytes": {
+        "female": 112228,
+        "male": 107744
+      },
+      "tracks": {
+        "female": {
+          "rotation": 60,
+          "translation": 1,
+          "face": 8
+        },
+        "male": {
+          "rotation": 56,
+          "translation": 1,
+          "face": 4
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.062,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.621,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.6112,
+              0
+            ],
+            "yaw": -0.1022
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.5911,
+              0
+            ],
+            "yaw": 0.0066
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.6112,
+            0
+          ],
+          "end": [
+            0,
+            0.6112,
+            0
+          ],
+          "min": 0.609,
+          "max": 0.6143
+        },
+        "male": {
+          "start": [
+            0,
+            0.5911,
+            0
+          ],
+          "end": [
+            0,
+            0.5911,
+            0
+          ],
+          "min": 0.5869,
+          "max": 0.6016
+        }
+      }
+    },
+    {
+      "name": "talk",
+      "category": "gesture",
+      "loop": true,
+      "source": {
+        "female": "f_gestic_talk_neutral_01",
+        "male": "m_gestic_talk_neutral_01"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 27.3333,
+        "male": 35.5667
+      },
+      "speed": null,
+      "bytes": {
+        "female": 135372,
+        "male": 169260
+      },
+      "tracks": {
+        "female": {
+          "rotation": 58,
+          "translation": 1,
+          "face": 6
+        },
+        "male": {
+          "rotation": 58,
+          "translation": 1,
+          "face": 6
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.012,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.059,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9175,
+          "max": 0.9196
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.8928,
+          "max": 0.8967
+        }
+      }
+    },
+    {
+      "name": "wave",
+      "category": "gesture",
+      "loop": false,
+      "source": {
+        "female": "f_wave_01",
+        "male": "m_wave_01"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 5.5333,
+        "male": 2.8333
+      },
+      "speed": null,
+      "bytes": {
+        "female": 33436,
+        "male": 26360
+      },
+      "tracks": {
+        "female": {
+          "rotation": 56,
+          "translation": 1,
+          "face": 4
+        },
+        "male": {
+          "rotation": 56,
+          "translation": 1,
+          "face": 4
+        }
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9047,
+          "max": 0.9266
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.8951,
+          "max": 0.905
+        }
+      }
+    },
+    {
+      "name": "cheer",
+      "category": "gesture",
+      "loop": false,
+      "source": {
+        "female": "f_cheer_01",
+        "male": "m_cheer_01"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 15.3,
+        "male": 24.6333
+      },
+      "speed": null,
+      "bytes": {
+        "female": 88888,
+        "male": 131496
+      },
+      "tracks": {
+        "female": {
+          "rotation": 58,
+          "translation": 1,
+          "face": 6
+        },
+        "male": {
+          "rotation": 58,
+          "translation": 1,
+          "face": 6
+        }
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9166,
+          "max": 0.9241
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.7756,
+          "max": 0.8953
+        }
+      }
+    },
+    {
+      "name": "shrug",
+      "category": "gesture",
+      "loop": false,
+      "source": {
+        "female": "f_gestic_shrug_01",
+        "male": "m_gestic_shrug_01"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 1.8333,
+        "male": 1.8333
+      },
+      "speed": null,
+      "bytes": {
+        "female": 18104,
+        "male": 20304
+      },
+      "tracks": {
+        "female": {
+          "rotation": 54,
+          "translation": 1,
+          "face": 2
+        },
+        "male": {
+          "rotation": 54,
+          "translation": 1,
+          "face": 2
+        }
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9193,
+          "max": 0.9227
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.8951,
+          "max": 0.8957
+        }
+      }
+    },
+    {
+      "name": "laugh",
+      "category": "gesture",
+      "loop": false,
+      "source": {
+        "female": "f_gestic_laugh_loud",
+        "male": "m_gestic_laugh_loud"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 10.3333,
+        "male": 16.5667
+      },
+      "speed": null,
+      "bytes": {
+        "female": 57252,
+        "male": 82448
+      },
+      "tracks": {
+        "female": {
+          "rotation": 55,
+          "translation": 1,
+          "face": 3
+        },
+        "male": {
+          "rotation": 56,
+          "translation": 1,
+          "face": 4
+        }
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.899,
+          "max": 0.923
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.8937,
+          "max": 0.8963
+        }
+      }
+    },
+    {
+      "name": "phone",
+      "category": "action",
+      "loop": true,
+      "source": {
+        "female": "f_cell_phone_talk_01",
+        "male": "m_cell_phone_talk_01"
+      },
+      "rootMotion": {
+        "female": "xyz",
+        "male": "none"
+      },
+      "duration": {
+        "female": 41.1667,
+        "male": 31.9
+      },
+      "speed": null,
+      "bytes": {
+        "female": 163860,
+        "male": 127844
+      },
+      "tracks": {
+        "female": {
+          "rotation": 58,
+          "translation": 1,
+          "face": 6
+        },
+        "male": {
+          "rotation": 58,
+          "translation": 1,
+          "face": 6
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.048,
+          "packed": 0
+        },
+        "male": {
+          "source": 0,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          }
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9018,
+          "max": 0.9236
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.8866,
+          "max": 0.897
+        }
+      }
+    },
+    {
+      "name": "drink",
+      "category": "action",
+      "loop": true,
+      "source": {
+        "female": "f_drink_drinking",
+        "male": "m_drink_drinking"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 11.9,
+        "male": 35
+      },
+      "speed": null,
+      "bytes": {
+        "female": 51304,
+        "male": 122936
+      },
+      "tracks": {
+        "female": {
+          "rotation": 57,
+          "translation": 1,
+          "face": 5
+        },
+        "male": {
+          "rotation": 57,
+          "translation": 1,
+          "face": 5
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.03,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.004,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              0,
+              0.9194,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.8952,
+              0
+            ],
+            "yaw": 0
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            0,
+            0.9194,
+            0
+          ],
+          "end": [
+            0,
+            0.9194,
+            0
+          ],
+          "min": 0.9124,
+          "max": 0.9205
+        },
+        "male": {
+          "start": [
+            0,
+            0.8952,
+            0
+          ],
+          "end": [
+            0,
+            0.8952,
+            0
+          ],
+          "min": 0.885,
+          "max": 0.8965
+        }
+      }
+    },
+    {
+      "name": "crouch",
+      "category": "action",
+      "loop": true,
+      "source": {
+        "female": "f_crouch_idle",
+        "male": "m_crouch_idle"
+      },
+      "rootMotion": {
+        "female": "none",
+        "male": "none"
+      },
+      "duration": {
+        "female": 9.9333,
+        "male": 6.8667
+      },
+      "speed": null,
+      "bytes": {
+        "female": 34268,
+        "male": 23804
+      },
+      "tracks": {
+        "female": {
+          "rotation": 54,
+          "translation": 1,
+          "face": 2
+        },
+        "male": {
+          "rotation": 52,
+          "translation": 1,
+          "face": 0
+        }
+      },
+      "loopSeamDeg": {
+        "female": {
+          "source": 0.02,
+          "packed": 0
+        },
+        "male": {
+          "source": 0.032,
+          "packed": 0
+        }
+      },
+      "loopSeamMm": {
+        "female": 0,
+        "male": 0
+      },
+      "root": {
+        "female": {
+          "start": {
+            "position": [
+              -0.0322,
+              0.3294,
+              -0.0061
+            ],
+            "yaw": 0.0815
+          },
+          "end": null
+        },
+        "male": {
+          "start": {
+            "position": [
+              0,
+              0.4217,
+              0
+            ],
+            "yaw": -0.3796
+          },
+          "end": null
+        }
+      },
+      "pelvis": {
+        "female": {
+          "start": [
+            -0.0322,
+            0.3294,
+            -0.0061
+          ],
+          "end": [
+            -0.0322,
+            0.3294,
+            -0.0061
+          ],
+          "min": 0.3247,
+          "max": 0.3305
+        },
+        "male": {
+          "start": [
+            0,
+            0.4217,
+            0
+          ],
+          "end": [
+            0,
+            0.4217,
+            0
+          ],
+          "min": 0.4189,
+          "max": 0.4222
+        }
+      }
+    }
+  ]
+}

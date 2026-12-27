@@ -14,6 +14,7 @@ export const blockCenter = i => -HALF + R + B / 2 + i * (B + R);
 // Yol merkez çizgisi (0..N)
 export const roadLine = i => -HALF + R / 2 + i * (B + R);
 
+function shade(hex, k) { const c = new THREE.Color(hex); c.offsetHSL(0, 0, k * 0.5); return '#' + c.getHexString(); }
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
 // Dükkân türleri (tabela metni + iş verenler)
@@ -144,7 +145,7 @@ export class World {
   build() {
     const T = this.tex, r = rng(7);
     // --- Zemin (asfalt) ---
-    const asphalt = T.asphalt; asphalt.wrapS = asphalt.wrapT = THREE.RepeatWrapping; asphalt.repeat.set(SIZE / 8, SIZE / 8);
+    const asphalt = T.asphalt; asphalt.wrapS = asphalt.wrapT = THREE.RepeatWrapping; asphalt.anisotropy = this.q.aniso || 8; asphalt.colorSpace = THREE.SRGBColorSpace; asphalt.repeat.set(SIZE / 8, SIZE / 8);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(SIZE + 400, SIZE + 400), new THREE.MeshLambertMaterial({ map: asphalt, color: 0x9a9a9a }));
     ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; this.root.add(ground);
     asphalt.repeat.set((SIZE + 400) / 8, (SIZE + 400) / 8);
@@ -159,7 +160,8 @@ export class World {
         const g2 = new THREE.PlaneGeometry(2.6, 0.25); g2.rotateX(-Math.PI / 2); g2.translate(t + 1.5, 0.02, c); dashes.push(g2);
       }
     }
-    const dm = new THREE.Mesh(mergeGeometries(dashes), new THREE.MeshBasicMaterial({ color: 0xeeeecc }));
+    const dm = new THREE.Mesh(mergeGeometries(dashes), new THREE.MeshLambertMaterial({ color: 0xe8e6cf, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
+    dm.renderOrder = 1; dm.receiveShadow = true;
     this.root.add(dm);
     // Yaya geçitleri
     const zebra = [];
@@ -170,17 +172,17 @@ export class World {
         const b = new THREE.PlaneGeometry(3, 0.7); b.rotateX(-Math.PI / 2); b.translate(cx + s * (R / 2 + 1.8), 0.021, cz + k); zebra.push(b);
       }
     }
-    this.root.add(new THREE.Mesh(mergeGeometries(zebra), new THREE.MeshBasicMaterial({ color: 0xf2f2f2 })));
+    { const zm = new THREE.Mesh(mergeGeometries(zebra), new THREE.MeshLambertMaterial({ color: 0xefefef, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); zm.renderOrder = 1; zm.receiveShadow = true; this.root.add(zm); }
 
     // --- Kaldırımlar ---
-    const sw = T.sidewalk; sw.wrapS = sw.wrapT = THREE.RepeatWrapping; sw.repeat.set(B / 3, B / 3);
+    const sw = T.sidewalk; sw.wrapS = sw.wrapT = THREE.RepeatWrapping; sw.anisotropy = this.q.aniso || 8; sw.colorSpace = THREE.SRGBColorSpace; sw.repeat.set(B / 3, B / 3);
     const swMat = new THREE.MeshLambertMaterial({ map: sw });
     const curbMat = new THREE.MeshLambertMaterial({ color: 0x8d8d8d });
     const slabs = [], curbs = [];
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
       const cx = blockCenter(i), cz = blockCenter(j);
       const g = new THREE.BoxGeometry(B, 0.18, B); g.translate(cx, 0.09, cz); slabs.push(g);
-      const c = new THREE.BoxGeometry(B + 0.3, 0.2, B + 0.3); c.translate(cx, 0.08, cz); curbs.push(c);
+      const c = new THREE.BoxGeometry(B + 0.3, 0.16, B + 0.3); c.translate(cx, 0.08, cz); curbs.push(c);
     }
     const slab = new THREE.Mesh(mergeGeometries(slabs), swMat); slab.receiveShadow = true; this.root.add(slab);
     this.root.add(new THREE.Mesh(mergeGeometries(curbs), curbMat));
@@ -190,7 +192,11 @@ export class World {
     const sideMats = [0xd8c3a5, 0xc9b79c, 0xe0d2bd, 0xbfa58a, 0xd3c0b0, 0xcdbfa8].map(c => new THREE.MeshLambertMaterial({ color: c }));
     const roofMat = new THREE.MeshLambertMaterial({ color: 0x8a5a44 });
     const roofFlat = new THREE.MeshLambertMaterial({ color: 0x777777 });
-    const facadeMats = facades.map(t => { t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshLambertMaterial({ map: t }); });
+    const facadeMats = facades.map(t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = this.q.aniso || 8; return new THREE.MeshLambertMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }); });
+    const ASPECT = facades.length && facades[0].image ? facades[0].image.height / facades[0].image.width : 1.5;
+    // genişliğe göre kaç tekrar (her modül ~7 m), yükseklik resim oranından
+    const tile = fw => { const n = Math.max(1, Math.round(fw / 7.2)); return { n, h: (fw / n) * ASPECT }; };
+    const tiledPlane = (fw, n, h) => { const g = new THREE.PlaneGeometry(fw, h); const uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setX(k, uv.getX(k) * n); return g; };
     const fixedMap = new Map(FIXED.map(f => [`${f.bx},${f.bz},${f.side},${f.slot}`, f]));
     const isSpecial = (i, j) => Object.values(SPECIAL).some(s => s.bx === i && s.bz === j);
     const geomsBySide = new Map(); // malzeme -> geometri listesi (birleştirme)
@@ -210,7 +216,6 @@ export class World {
           let a0 = -L / 2 + s * w, a1 = a0 + w;
           if (side === 1 || side === 3) { if (s === 0) a0 += depth; if (s === n - 1) a1 -= depth; }
           const ww = a1 - a0; if (ww < 4) continue;
-          const floors = 2 + Math.floor(r() * 3), h = 4 + floors * 3.1;
           let x0, x1, z0, z1, rotY;
           const o = B / 2 - inset;
           if (side === 0) { x0 = cx + a0; x1 = cx + a1; z0 = cz - o; z1 = z0 + depth; rotY = Math.PI; }
@@ -218,21 +223,31 @@ export class World {
           else if (side === 1) { z0 = cz + a0; z1 = cz + a1; x1 = cx + o; x0 = x1 - depth; rotY = Math.PI / 2; }
           else { z0 = cz + a0; z1 = cz + a1; x0 = cx - o; x1 = x0 + depth; rotY = -Math.PI / 2; }
           const bw = x1 - x0, bd = z1 - z0, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+          const fw = (side === 0 || side === 2) ? bw : bd;
+          const tl = tile(fw), h = tl.h, floors = 3;
           // gövde (yan cepheler)
           const body = new THREE.BoxGeometry(bw, h, bd); body.translate(mx, h / 2, mz);
           push(sideMats[(i * 7 + j * 3 + side + s) % sideMats.length], body);
           // ön cephe (dokulu düzlem)
-          const fw = (side === 0 || side === 2) ? bw : bd;
-          const fp = new THREE.PlaneGeometry(fw, h);
+          const fp = tiledPlane(fw, tl.n, h);
           fp.rotateY(rotY);
-          const off = 0.03;
+          const off = 0.05;
           if (side === 0) fp.translate(mx, h / 2, z0 - off); else if (side === 2) fp.translate(mx, h / 2, z1 + off);
           else if (side === 1) fp.translate(x1 + off, h / 2, mz); else fp.translate(x0 - off, h / 2, mz);
           const key = `${i},${j},${side},${s}`;
           const fx = fixedMap.get(key);
+          let fi = (i * 3 + j * 5 + side * 2 + s) % Math.max(1, facadeMats.length);
           if (fx) {
-            const mat = this.shopFacade(fx.type, facadeMats.length ? facades[(i + j + s) % facades.length] : null);
-            this.root.add(new THREE.Mesh(fp, mat));
+            fi = (i + j + s) % Math.max(1, facadeMats.length);
+            this.root.add(new THREE.Mesh(fp, facadeMats[fi]));
+            // tabela: ayrı pano, kendi oranında (ezilmez/uzamaz)
+            const signW = Math.min(fw * 0.86, 9), signH = 0.95;
+            const sign = this.shopSign(fx.type, signW, signH);
+            sign.rotation.y = rotY;
+            const sy = h * 0.33, so = 0.16;
+            if (side === 0) sign.position.set(mx, sy, z0 - so); else if (side === 2) sign.position.set(mx, sy, z1 + so);
+            else if (side === 1) sign.position.set(x1 + so, sy, mz); else sign.position.set(x0 - so, sy, mz);
+            this.root.add(sign);
             const door = { x: mx, z: mz };
             const dd = (side === 0 ? -1 : side === 2 ? 1 : 0), dxx = (side === 1 ? 1 : side === 3 ? -1 : 0);
             if (side === 0) door.z = z0 - 2; else if (side === 2) door.z = z1 + 2; else if (side === 1) door.x = x1 + 2; else door.x = x0 - 2;
@@ -241,17 +256,32 @@ export class World {
             const aw = new THREE.Mesh(new THREE.BoxGeometry(fw * 0.8, 0.12, 1.6), new THREE.MeshLambertMaterial({ color: SHOP_TYPES[fx.type].color }));
             aw.rotation.y = rotY; aw.rotation.x = 0;
             const ax = side === 1 ? x1 + 0.8 : side === 3 ? x0 - 0.8 : mx, az = side === 0 ? z0 - 0.8 : side === 2 ? z1 + 0.8 : mz;
-            aw.position.set(ax, 3.3, az);
+            aw.position.set(ax, h * 0.33 - 0.75, az);
             const tilt = new THREE.Group(); tilt.add(aw); this.root.add(tilt); aw.castShadow = this.q.shadows;
-          } else if (facadeMats.length) push(facadeMats[(i * 3 + j * 5 + side * 2 + s) % facadeMats.length], fp);
-          // gece pencereleri
-          for (let fl = 1; fl <= floors; fl++) for (let wi = 0; wi < 2; wi++) {
-            if (r() < 0.45) continue;
-            const wq = new THREE.PlaneGeometry(1.1, 1.2); wq.rotateY(rotY);
-            const along = (wi === 0 ? -0.25 : 0.25) * fw, yy = 4 + (fl - 0.5) * 3.1, off2 = 0.06;
-            if (side === 0) wq.translate(mx - along, yy, z0 - off2); else if (side === 2) wq.translate(mx + along, yy, z1 + off2);
-            else if (side === 1) wq.translate(x1 + off2, yy, mz - along); else wq.translate(x0 - off2, yy, mz + along);
-            winGeo.push(wq);
+          } else if (facadeMats.length) push(facadeMats[fi], fp);
+          // yan cepheler de gerçek bina dokusu (köşe ve komşudan yüksek kısımlar düz duvar kalmasın)
+          if (facadeMats.length) {
+            const lw = (side === 0 || side === 2) ? bd : bw, ln = Math.max(1, Math.round(lw * ASPECT / h));
+            const sm = facadeMats[(fi + 3) % facadeMats.length], so2 = 0.05;
+            for (const e of [0, 1]) {
+              const g = tiledPlane(lw, ln, h);
+              if (side === 0 || side === 2) { g.rotateY(e ? Math.PI / 2 : -Math.PI / 2); g.translate(e ? x1 + so2 : x0 - so2, h / 2, mz); }
+              else { g.rotateY(e ? 0 : Math.PI); g.translate(mx, h / 2, e ? z1 + so2 : z0 - so2); }
+              push(sm, g);
+            }
+          }
+          // gece pencereleri: cephe resmindeki pencerelerle hizalı (üst iki kat, modül başına 3 pencere)
+          {
+            const mw = fw / tl.n, off2 = 0.07;
+            const WL = (T.facadeWin && T.facadeWin[fi]) || { u: [0.2, 0.5, 0.8], v: [0.80, 0.555], w: 0.13, h: 0.085 };
+            for (let m = 0; m < tl.n; m++) for (const vy of WL.v) for (const ux of WL.u) {
+              if (r() < 0.5) continue;
+              const wq = new THREE.PlaneGeometry(mw * WL.w, h * WL.h); wq.rotateY(rotY);
+              const along = -fw / 2 + (m + ux) * mw, yy = h * vy;
+              if (side === 0) wq.translate(mx - along, yy, z0 - off2); else if (side === 2) wq.translate(mx + along, yy, z1 + off2);
+              else if (side === 1) wq.translate(x1 + off2, yy, mz - along); else wq.translate(x0 - off2, yy, mz + along);
+              winGeo.push(wq);
+            }
           }
           // çatı
           if (r() < 0.55) {
@@ -267,13 +297,13 @@ export class World {
       // Blok iç avlusu: duvar kutusu (motor içeri girmesin)
       this.addBox(cx - B / 2 + 3.2 + 11, cx + B / 2 - 3.2 - 11, cz - B / 2 + 3.2 + 11, cz + B / 2 - 3.2 - 11, 3);
     }
-    if (winGeo.length) { this.windows = new THREE.Mesh(mergeGeometries(winGeo), new THREE.MeshBasicMaterial({ color: 0xffd58a, transparent: true, opacity: 0, depthWrite: false })); this.root.add(this.windows); }
+    if (winGeo.length) { this.windows = new THREE.Mesh(mergeGeometries(winGeo), new THREE.MeshBasicMaterial({ color: 0xffd58a, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 })); this.root.add(this.windows); }
     // harita çevresi: dışa kapalı bina sırası (cepheler içe bakar)
     {
       const depth = 12, step = 11;
       for (let side = 0; side < 4; side++) {
         for (let t = -HALF - depth; t < HALF + depth; t += step) {
-          const floors = 3 + Math.floor(r() * 3), h = 4 + floors * 3.1, w = step;
+          const w = step, h = (w / Math.max(1, Math.round(w / 7.2))) * ASPECT;
           let x0, x1, z0, z1, rotY;
           if (side === 0) { x0 = t; x1 = t + w; z1 = -HALF - 0.5; z0 = z1 - depth; rotY = 0; }
           else if (side === 2) { x0 = t; x1 = t + w; z0 = HALF + 0.5; z1 = z0 + depth; rotY = Math.PI; }
@@ -283,9 +313,9 @@ export class World {
           const body = new THREE.BoxGeometry(x1 - x0, h, z1 - z0); body.translate(mx, h / 2, mz);
           push(sideMats[Math.floor(r() * sideMats.length)], body);
           if (facadeMats.length) {
-            const fp = new THREE.PlaneGeometry(w, h); fp.rotateY(rotY);
-            if (side === 0) fp.translate(mx, h / 2, z1 + 0.03); else if (side === 2) fp.translate(mx, h / 2, z0 - 0.03);
-            else if (side === 1) fp.translate(x0 - 0.03, h / 2, mz); else fp.translate(x1 + 0.03, h / 2, mz);
+            const fp = tiledPlane(w, Math.max(1, Math.round(w / 7.2)), h); fp.rotateY(rotY);
+            if (side === 0) fp.translate(mx, h / 2, z1 + 0.05); else if (side === 2) fp.translate(mx, h / 2, z0 - 0.05);
+            else if (side === 1) fp.translate(x0 - 0.05, h / 2, mz); else fp.translate(x1 + 0.05, h / 2, mz);
             push(facadeMats[Math.floor(r() * facadeMats.length)], fp);
           }
           const rf = new THREE.BoxGeometry(x1 - x0 - 0.4, 0.6, z1 - z0 - 0.4); rf.translate(mx, h + 0.3, mz); push(roofFlat, rf);
@@ -304,26 +334,37 @@ export class World {
     this._flushTrees();
   }
 
-  // Dükkân cephesi: Kling cephesinin üstüne tabela çizer
-  shopFacade(type, baseTex) {
+  // Dükkân tabelası: pano oranında çizilen kanvas (yazı ezilmez)
+  shopSign(type, w, h) {
     const st = SHOP_TYPES[type];
-    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 768;
+    const W = 1024, H = Math.max(64, Math.round(W * h / w));
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d');
-    if (baseTex && baseTex.image) g.drawImage(baseTex.image, 0, 0, 512, 768); else { g.fillStyle = '#d8c3a5'; g.fillRect(0, 0, 512, 768); }
-    // tabela bandı (zemin katın üstü)
-    const y = 768 * 0.62;
-    g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(14, y + 6, 484, 74);
-    g.fillStyle = st.color; g.fillRect(10, y, 492, 72);
-    g.strokeStyle = '#fff'; g.lineWidth = 4; g.strokeRect(16, y + 6, 480, 60);
-    g.fillStyle = '#fff'; g.font = 'bold 46px Arial Black, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, st.color); grd.addColorStop(1, shade(st.color, -0.25));
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = Math.max(4, H * 0.05); g.strokeRect(H * 0.08, H * 0.08, W - H * 0.16, H - H * 0.16);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = H * 0.06; g.shadowOffsetY = H * 0.03;
     const label = (this.q.lang === 'en' ? st.en : st.tr);
-    g.fillText(label, 256, y + 37, 460);
-    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    return new THREE.MeshLambertMaterial({ map: t });
+    let fs = H * 0.6; g.font = `900 ${fs}px "Arial Black", Arial, sans-serif`;
+    while (g.measureText(label).width > W * 0.86 && fs > 10) { fs -= 2; g.font = `900 ${fs}px "Arial Black", Arial, sans-serif`; }
+    g.fillText(label, W / 2, H * 0.54);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = this.q.aniso || 8;
+    const front = new THREE.MeshLambertMaterial({ map: t, emissive: 0x000000, emissiveMap: t, emissiveIntensity: 0 });
+    this.signMats = this.signMats || []; this.signMats.push(front);
+    const edge = new THREE.MeshLambertMaterial({ color: 0x2a2a2a });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.12), [edge, edge, edge, edge, front, edge]);
+    m.castShadow = this.q.shadows;
+    return m;
   }
 
   buildSquare() {
     const { bx, bz } = SPECIAL.square, cx = blockCenter(bx), cz = blockCenter(bz);
+    if (this.tex.plaza && this.tex.plaza.image) {
+      const pt = this.tex.plaza; pt.wrapS = pt.wrapT = THREE.RepeatWrapping; pt.repeat.set((B - 2) / 5, (B - 2) / 5); pt.colorSpace = THREE.SRGBColorSpace; pt.anisotropy = this.q.aniso || 8;
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(B - 2, B - 2), new THREE.MeshLambertMaterial({ map: pt, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -3 }));
+      pl.rotation.x = -Math.PI / 2; pl.position.set(cx, 0.19, cz); pl.receiveShadow = true; this.root.add(pl);
+    }
     const stone = new THREE.MeshLambertMaterial({ color: 0xbdb5a6 });
     // çeşme
     const f = new THREE.Group();
@@ -361,9 +402,14 @@ export class World {
     for (const [dx, dz] of [[-18, 18], [18, -18], [-18, -5], [5, 18]]) this.tree(cx + dx, cz + dz);
   }
 
+  groundTex(t, size, rep) {
+    if (!t || !t.image) return null;
+    const c = t.clone(); c.needsUpdate = true; c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(size / rep, size / rep);
+    c.colorSpace = THREE.SRGBColorSpace; c.anisotropy = this.q.aniso || 8; return c;
+  }
   buildPark() {
     const { bx, bz } = SPECIAL.park, cx = blockCenter(bx), cz = blockCenter(bz);
-    const grass = new THREE.Mesh(new THREE.PlaneGeometry(B - 6, B - 6), new THREE.MeshLambertMaterial({ color: 0x5c8f3a }));
+    const grass = new THREE.Mesh(new THREE.PlaneGeometry(B - 6, B - 6), new THREE.MeshLambertMaterial({ map: this.groundTex(this.tex.grass, B - 6, 6), color: this.tex.grass && this.tex.grass.image ? 0xffffff : 0x5c8f3a, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -3 }));
     grass.rotation.x = -Math.PI / 2; grass.position.set(cx, 0.19, cz); grass.receiveShadow = true; this.root.add(grass);
     const r = rng(99);
     for (let k = 0; k < 14; k++) {
@@ -390,8 +436,9 @@ export class World {
 
   buildFuel() {
     const { bx, bz } = SPECIAL.fuel, cx = blockCenter(bx), cz = blockCenter(bz);
-    const pad = new THREE.Mesh(new THREE.PlaneGeometry(B - 4, B - 4), new THREE.MeshLambertMaterial({ color: 0x6b6b6b }));
-    pad.rotation.x = -Math.PI / 2; pad.position.set(cx, 0.19, cz); this.root.add(pad);
+    const padT = this.tex.asphalt.clone(); padT.needsUpdate = true; padT.repeat.set((B - 4) / 8, (B - 4) / 8);
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(B - 4, B - 4), new THREE.MeshLambertMaterial({ map: padT, color: 0xb0b0b0, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -3 }));
+    pad.rotation.x = -Math.PI / 2; pad.position.set(cx, 0.19, cz); pad.receiveShadow = true; this.root.add(pad);
     const canopy = new THREE.Mesh(new THREE.BoxGeometry(18, 0.8, 10), new THREE.MeshLambertMaterial({ color: 0xe53935 }));
     canopy.position.set(cx, 5.2, cz); canopy.castShadow = this.q.shadows; this.root.add(canopy);
     const white = new THREE.MeshLambertMaterial({ color: 0xf5f5f5 });
@@ -408,7 +455,7 @@ export class World {
 
   buildPlots() {
     const { bx, bz } = SPECIAL.plots, cx = blockCenter(bx), cz = blockCenter(bz);
-    const dirt = new THREE.Mesh(new THREE.PlaneGeometry(B - 6, B - 6), new THREE.MeshLambertMaterial({ color: 0x9b8462 }));
+    const dirt = new THREE.Mesh(new THREE.PlaneGeometry(B - 6, B - 6), new THREE.MeshLambertMaterial({ map: this.groundTex(this.tex.dirt, B - 6, 7), color: this.tex.dirt && this.tex.dirt.image ? 0xffffff : 0x9b8462, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -3 }));
     dirt.rotation.x = -Math.PI / 2; dirt.position.set(cx, 0.19, cz); this.root.add(dirt);
     // 3 ev yeri: briket ev, müstakil ev, villa
     const spots = [[-11, -9], [11, -9], [0, 11]];
@@ -487,15 +534,59 @@ export class World {
     }
   }
 
+  _leafTex() {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    const rr = rng(31);
+    for (let k = 0; k < 420; k++) {
+      const a = rr() * Math.PI * 2, d = Math.sqrt(rr()) * 112, x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d;
+      const sh = 0.55 + rr() * 0.45, l = 9 + rr() * 9;
+      g.save(); g.translate(x, y); g.rotate(rr() * Math.PI * 2);
+      g.fillStyle = `rgb(${Math.round((45 + rr() * 40) * sh)},${Math.round((95 + rr() * 60) * sh)},${Math.round((30 + rr() * 25) * sh)})`;
+      g.beginPath(); g.ellipse(0, 0, l, l * 0.42, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(20,40,10,0.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-l, 0); g.lineTo(l, 0); g.stroke();
+      g.restore();
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = this.q.aniso || 8; return t;
+  }
+  _barkTex() {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = '#5a4434'; g.fillRect(0, 0, 64, 256); const rr = rng(57);
+    for (let k = 0; k < 140; k++) { const x = rr() * 64, w = 1 + rr() * 3; g.fillStyle = rr() < 0.5 ? 'rgba(30,20,14,0.55)' : 'rgba(140,115,90,0.35)'; g.fillRect(x, rr() * 256, w, 20 + rr() * 90); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
   tree(x, z, s = 1) {
     if (!this._treeMats) {
-      this._treeMats = { trunk: new THREE.MeshLambertMaterial({ color: 0x6d4c41 }), leaf: [0x4e7d32, 0x5b8c3a, 0x3f6e2a].map(c => new THREE.MeshLambertMaterial({ color: c })) };
+      const leafMap = this._leafTex();
+      this._treeMats = {
+        trunk: new THREE.MeshLambertMaterial({ map: this._barkTex() }),
+        leaf: [0xffffff, 0xdfeec8, 0xc8dcb0].map(c => new THREE.MeshLambertMaterial({ map: leafMap, color: c, alphaTest: 0.45, side: THREE.DoubleSide })),
+      };
       this._trees = { trunk: [], leaf: [[], [], []] };
     }
-    const t = new THREE.CylinderGeometry(0.18 * s, 0.25 * s, 2.6 * s, 6); t.translate(x, 1.3 * s + 0.18, z); this._trees.trunk.push(t);
-    const k = Math.floor(Math.abs(Math.sin(x * 12.9 + z * 78.2)) * 3) % 3;
-    const l = new THREE.IcosahedronGeometry(1.7 * s, 1); l.translate(x, 3.4 * s, z); this._trees.leaf[k].push(l);
-    const l2 = new THREE.IcosahedronGeometry(1.2 * s, 1); l2.translate(x + 0.6 * s, 4.2 * s, z - 0.3 * s); this._trees.leaf[k].push(l2);
+    const rr = rng(Math.floor(Math.abs(x * 131 + z * 17)) + 3);
+    s *= 0.85 + rr() * 0.35;
+    const H = 2.8 * s;
+    const t = new THREE.CylinderGeometry(0.13 * s, 0.24 * s, H, 8, 3);
+    const pos = t.attributes.position; for (let v = 0; v < pos.count; v++) { const yy = pos.getY(v) / H + 0.5; pos.setX(v, pos.getX(v) + Math.sin(yy * 3) * 0.06 * s); }
+    t.translate(x, H / 2 + 0.18, z); this._trees.trunk.push(t);
+    // dallar
+    for (let b = 0; b < 3; b++) {
+      const br = new THREE.CylinderGeometry(0.04 * s, 0.09 * s, 1.5 * s, 5); br.translate(0, 0.75 * s, 0);
+      br.rotateZ(0.7 + rr() * 0.3); br.rotateY(b * 2.1 + rr()); br.translate(x, H * (0.7 + b * 0.08) + 0.18, z); this._trees.trunk.push(br);
+    }
+    // yaprak kümeleri: çapraz kartlar
+    const k = Math.floor(rr() * 3), cy = H + 1.2 * s + 0.18, R = 1.6 * s;
+    for (let n = 0; n < 16; n++) {
+      const a = rr() * Math.PI * 2, el = (rr() - 0.35) * 1.3, d = R * (0.35 + rr() * 0.6);
+      const px = x + Math.cos(a) * Math.cos(el) * d, py = cy + Math.sin(el) * d * 0.8, pz = z + Math.sin(a) * Math.cos(el) * d;
+      const sz = (1.3 + rr() * 0.8) * s;
+      for (let q = 0; q < 2; q++) {
+        const pl = new THREE.PlaneGeometry(sz, sz); pl.rotateX((rr() - 0.5) * 0.9); pl.rotateY(a + q * Math.PI / 2 + rr() * 0.4);
+        // kartın normallerini dışa doğru çevir (daha hacimli ışık)
+        const nm = pl.attributes.normal; for (let v = 0; v < nm.count; v++) { const dx = px - x, dy = py - cy + 0.3, dz = pz - z, L = Math.hypot(dx, dy, dz) || 1; nm.setXYZ(v, dx / L, dy / L, dz / L); }
+        pl.translate(px, py, pz); this._trees.leaf[k].push(pl);
+      }
+    }
     this.addBox(x - 0.3, x + 0.3, z - 0.3, z + 0.3, 3);
   }
   _flushTrees() {
