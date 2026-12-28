@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ahşap Mangala</string>
+    <string name="title_activity_main">Ahşap Mangala</string>
+    <string name="package_name">com.myayla.ahsapmangala</string>
+    <string name="custom_url_scheme">com.myayla.ahsapmangala</string>
+</resources>
