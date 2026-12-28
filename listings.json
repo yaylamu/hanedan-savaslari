@@ -376,5 +376,19 @@
    "short": "Classic Turkish Pişti card game against the computer. Offline, no account.",
    "full": "Pişti, the classic card game of Turkish tea houses, now on your phone.\n\nKahvede Pişti brings the game to a green felt table with custom-designed cards, fully offline.\n\n• Three opponents: Easy, Medium and Hard. The hard opponent remembers played cards.\n• Play to 51, 101 or 151 points\n• Pişti scores 10, a jack pişti 20\n• Points for aces, jacks, two of clubs, ten of diamonds and most cards\n• Detailed score table after each round\n• Optional highlight of cards that can take the pile\n• Unfinished games are saved automatically\n• Win rate, pişti count and best round statistics\n• Turkish and English\n\nNo account, no personal data collected, no internet required.\n\nThe app icon and promotional images were created with AI."
   }
+ },
+ "mangala": {
+  "pkg": "com.myayla.ahsapmangala",
+  "cat": "Masa Oyunları (Oyun)",
+  "tr": {
+   "title": "Ahşap Mangala: Zekâ Oyunu",
+   "short": "Geleneksel Türk mangalası. Bilgisayara karşı ya da arkadaşınla, internetsiz.",
+   "full": "Çocukluğumuzun ahşap mangalası şimdi telefonunda.\n\nAhşap Mangala, oyma ahşap tahtası ve renkli cam taşlarıyla geleneksel Türk mangala oyununu Türk kurallarıyla oynatır.\n\n• Bilgisayara karşı üç seviye: Kolay, Orta ve Zor. Zor seviye hamleleri derinlemesine hesaplar.\n• Aynı telefonda iki kişilik oyun\n• Türk kuralları: ilk taş aynı kuyuya, son taş hazinedeyse tekrar oyna, çift yapınca al, boş kuyuya düşünce karşıyı al\n• Taşlar kuyulara tek tek düşer, her hamleyi izleyebilirsin\n• İstersen son taşın düşeceği yeri önceden gör\n• Hamleyi geri alma\n• Yarıda kalan oyun kaydedilir\n• İstatistikler ve kurallar ekranı\n• Türkçe ve İngilizce\n\nHesap açmanız gerekmez, kişisel bilgi toplanmaz, internet bağlantısı gerekmez.\n\nUygulama simgesi ve tanıtım görselleri yapay zekâ ile üretilmiştir."
+  },
+  "en": {
+   "title": "Ahşap Mangala: Mancala Game",
+   "short": "Traditional Turkish mancala. Play the computer or a friend, fully offline.",
+   "full": "The classic wooden mangala board, now on your phone.\n\nAhşap Mangala brings the traditional Turkish mancala game with a carved wooden board and colorful glass stones, played by Turkish rules.\n\n• Three computer levels: Easy, Medium and Hard. Hard looks many moves ahead.\n• Two players on one phone\n• Turkish rules: first stone back in the same pit, extra turn when the last stone lands in your store, capture by making a pit even, capture opposite stones from an empty pit\n• Watch every stone drop into the pits\n• Optional preview of where your last stone will land\n• Undo\n• Unfinished games are saved\n• Statistics and a rules screen\n• Turkish and English\n\nNo account, no personal data collected, no internet required.\n\nThe app icon and promotional images were created with AI."
+  }
  }
 }
