@@ -404,5 +404,19 @@
    "short": "Turkish draughts with real rules. Play the computer or a friend, offline.",
    "full": "Turkish draughts, the classic of tea house tables, now on your phone.\n\nTürk Daması brings the game with a wooden board and hand-made looking pieces, played by real Turkish rules.\n\n• Three computer levels: Easy, Medium and Hard\n• Two players on one phone\n• Turkish rules: men move forward and sideways, capturing is compulsory, the move that takes the most pieces must be played\n• Men reaching the last row become kings that fly and capture from afar\n• Possible moves and capture paths are shown for the selected piece\n• Undo\n• Unfinished games are saved\n• Statistics and a rules screen\n• Turkish and English\n\nNo account, no personal data collected, no internet required.\n\nThe app icon and promotional images were created with AI."
   }
+ },
+ "batak": {
+  "pkg": "com.myayla.kahvedebatak",
+  "cat": "Kart (Oyun)",
+  "tr": {
+   "title": "Kahvede Batak: İhaleli Batak",
+   "short": "İhaleli, kozlu klasik batak. Üç bilgisayar oyuncusuna karşı, internetsiz.",
+   "full": "Kahvehanelerin vazgeçilmez kart oyunu ihaleli batak, şimdi telefonunda.\n\nKahvede Batak, yeşil çuha masası ve özel desenli kartlarıyla dört kişilik klasik batağı üç bilgisayar oyuncusuna karşı oynatır.\n\n• İhale: kaç el alacağını söyle ya da pas de\n• İhaleyi alan kozu seçer ve ilk kartı atar\n• Kurallar eksiksiz: renge uyma, büyük kart atma, koz zorunluluğu, koz açılmadan koz atılamaz\n• Üç seviye rakip: Kolay, Orta ve Zor. Zor rakipler atılan kartları aklında tutar.\n• Oyun 31, 51 veya 71 puana\n• Her el sonunda ihale, alınan el ve puan tablosu\n• Oynanabilir kartlar öne çıkar, kurala aykırı kartta nedeni söylenir\n• Yarıda kalan oyun kaydedilir\n• İstatistikler: kazanma, tutulan ihale, en iyi el\n• Türkçe ve İngilizce\n\nHesap açmanız gerekmez, kişisel bilgi toplanmaz, internet bağlantısı gerekmez.\n\nUygulama simgesi ve tanıtım görselleri yapay zekâ ile üretilmiştir."
+  },
+  "en": {
+   "title": "Kahvede Batak: Card Game",
+   "short": "Classic Turkish bidding trick-taking game vs three computer players, offline.",
+   "full": "Batak, the bidding trick-taking card game of Turkish tea houses, now on your phone.\n\nKahvede Batak brings the four-player game to a green felt table with custom-designed cards, against three computer players.\n\n• Bid how many tricks you will take, or pass\n• The highest bidder chooses trump and leads\n• Full rules: follow suit, play higher, compulsory trumping, trump cannot be led until broken\n• Three opponent levels: Easy, Medium and Hard. Hard players remember played cards.\n• Play to 31, 51 or 71 points\n• Score table after every round\n• Playable cards are highlighted; illegal plays explain why\n• Unfinished games are saved\n• Statistics: wins, bids made, best round\n• Turkish and English\n\nNo account, no personal data collected, no internet required.\n\nThe app icon and promotional images were created with AI."
+  }
  }
 }
