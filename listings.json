@@ -390,5 +390,19 @@
    "short": "Traditional Turkish mancala. Play the computer or a friend, fully offline.",
    "full": "The classic wooden mangala board, now on your phone.\n\nAhşap Mangala brings the traditional Turkish mancala game with a carved wooden board and colorful glass stones, played by Turkish rules.\n\n• Three computer levels: Easy, Medium and Hard. Hard looks many moves ahead.\n• Two players on one phone\n• Turkish rules: first stone back in the same pit, extra turn when the last stone lands in your store, capture by making a pit even, capture opposite stones from an empty pit\n• Watch every stone drop into the pits\n• Optional preview of where your last stone will land\n• Undo\n• Unfinished games are saved\n• Statistics and a rules screen\n• Turkish and English\n\nNo account, no personal data collected, no internet required.\n\nThe app icon and promotional images were created with AI."
   }
+ },
+ "dama": {
+  "pkg": "com.myayla.turkdamasi",
+  "cat": "Masa Oyunları (Oyun)",
+  "tr": {
+   "title": "Türk Daması: Klasik Dama",
+   "short": "Türk kurallarıyla dama. Bilgisayara karşı ya da arkadaşınla, internetsiz.",
+   "full": "Kahvehane masalarının vazgeçilmezi Türk daması, şimdi telefonunda.\n\nTürk Daması, ahşap tahtası ve el yapımı görünümlü taşlarıyla klasik damayı gerçek Türk kurallarıyla oynatır.\n\n• Bilgisayara karşı üç seviye: Kolay, Orta ve Zor\n• Aynı telefonda iki kişilik oyun\n• Türk kuralları: taşlar ileri ve yana gider, almak zorunludur, en çok taşı alan hamle oynanır\n• Son sıraya ulaşan taş dama olur; dama uçarak gider ve uzaktan alır\n• Seçtiğin taşın gidebileceği yerler ve alma yolu gösterilir\n• Hamleyi geri alma\n• Yarıda kalan oyun kaydedilir\n• İstatistikler ve kurallar ekranı\n• Türkçe ve İngilizce\n\nHesap açmanız gerekmez, kişisel bilgi toplanmaz, internet bağlantısı gerekmez.\n\nUygulama simgesi ve tanıtım görselleri yapay zekâ ile üretilmiştir."
+  },
+  "en": {
+   "title": "Türk Daması: Turkish Draughts",
+   "short": "Turkish draughts with real rules. Play the computer or a friend, offline.",
+   "full": "Turkish draughts, the classic of tea house tables, now on your phone.\n\nTürk Daması brings the game with a wooden board and hand-made looking pieces, played by real Turkish rules.\n\n• Three computer levels: Easy, Medium and Hard\n• Two players on one phone\n• Turkish rules: men move forward and sideways, capturing is compulsory, the move that takes the most pieces must be played\n• Men reaching the last row become kings that fly and capture from afar\n• Possible moves and capture paths are shown for the selected piece\n• Undo\n• Unfinished games are saved\n• Statistics and a rules screen\n• Turkish and English\n\nNo account, no personal data collected, no internet required.\n\nThe app icon and promotional images were created with AI."
+  }
  }
 }
