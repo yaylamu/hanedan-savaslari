@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.turkdamasi",
+  "appName": "Türk Daması",
+  "webDir": "dist",
+  "backgroundColor": "#2a1a10",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#2a1a10", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#5a3a1e" }
+  }
+}

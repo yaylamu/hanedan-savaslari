@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Türk Daması</string>
+    <string name="title_activity_main">Türk Daması</string>
+    <string name="package_name">com.myayla.turkdamasi</string>
+    <string name="custom_url_scheme">com.myayla.turkdamasi</string>
+</resources>
