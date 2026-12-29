@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kahvede Batak</string>
+    <string name="title_activity_main">Kahvede Batak</string>
+    <string name="package_name">com.myayla.kahvedebatak</string>
+    <string name="custom_url_scheme">com.myayla.kahvedebatak</string>
+</resources>

@@ -1,0 +1,12 @@
+{
+  "appId": "com.myayla.kahvedebatak",
+  "appName": "Kahvede Batak",
+  "webDir": "dist",
+  "backgroundColor": "#0f3520",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 500, "backgroundColor": "#0f3520", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#14532d" }
+  }
+}
